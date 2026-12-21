@@ -1,0 +1,168 @@
+\vspace{-4mm}
+\section{SoK Methodology}
+\label{sec:appendix-methodology}
+
+\vspace{-2mm}
+\subsection{Search Criteria for Literature Review}
+\label{sec:keywords}
+
+\vspace{-1mm}
+Web tracking comprises a vast body of literature published over the last few decades---spanning across technical mechanisms, defenses, and regulatory compliance. Through our literature search (see~\autoref{sec:methodology}), we obtained a list of 19438 papers along with their metadata (title, authors, year, and DOI), missing abstracts were completed by performing a DOI-based query on Semantic Scholar\footnote{\url{https://www.semanticscholar.org/}} and OpenAlex\footnote{\url{https://openalex.org/}}.
+%
+To further filter that list, we first use exclusion keywords to remove potential papers that could be incorrectly retained under web tracking.
+
+\vspace{-2mm}
+\begin{exclusionkeywordbox}
+\textbf{Exclusion Keywords:}
+\noindent
+NOT [\textbf{Title} OR \textbf{abstract}: crypto* OR
+blockchain* OR
+website fingerprint* OR
+``tor'' OR
+``poster:'' OR
+differential* priva* OR
+``federated learning'' OR
+``membership inference'' OR
+``trusted execution'' OR
+``unlearning'' OR
+``inversion'' OR
+multi-party computation* OR
+airtag* OR
+privacy label* OR
+sdk* OR
+``app store'' OR
+``google play'' OR
+``social media'' OR
+smart tv* OR
+smart home* OR
+``iot'' OR
+``virtual reality'' OR
+``3g'' OR
+``4g'' OR
+``5g'' OR
+``wireless'' OR
+``censorship'' OR
+``voice'' OR
+``gaze'' OR
+``eye'' OR
+``genome'' OR
+scam* OR
+``bitcoin'' OR
+fuzz* OR
+cve* OR
+certificate authorit* OR
+public key* OR
+vehicle* OR
+robot*]
+\end{exclusionkeywordbox}
+\vspace{-2mm}
+
+
+Second, two sets of inclusion keywords are used to narrow down potential candidates for manual review.
+%
+The first set is used to filter publications that are related to web tracking techniques and defenses based on their title and abstract text.
+
+\vspace{-2mm}
+\begin{keywordbox}
+\textbf{Inclusion Keywords for Techniques and Defenses:}
+\noindent
+[\textbf{Title} OR \textbf{abstract}: tracking OR
+web track* OR
+online track* OR
+user track* OR
+track* user* OR
+web privacy OR
+online privacy OR
+user* privacy OR
+user *identifi* OR
+track* circumvent* OR
+track* eva* OR
+track* defen* OR
+track* block* OR
+ad*block* OR
+ad* block*]
+\end{keywordbox}
+\vspace{-2mm}
+
+
+The second set of keywords is used to identify papers discussing privacy regulations and compliance in the context of web tracking in their full text.
+%
+We rely on full text search to identify papers that may not primarily be regulation-focused (hence lower probability of a match in title or abstract), but may still discuss regulatory implications of the studied tracking technique or defense in the paper.
+
+
+\vspace{-2mm}
+\begin{keywordbox}
+\textbf{Inclusion Keywords for Regulations and Compliance:}
+\noindent
+[\textbf{Full paper}: regulat* compliance OR
+regulation* OR
+track* violat* OR
+privacy polic* OR
+privacy law* OR
+privacy regulation* OR
+``privacy compliance'' OR
+``gdpr'' OR
+``ccpa'' OR
+``cpra'' OR
+``cookie banner'' OR
+``cookie compliance'' OR
+compliance with cookie* OR
+``cookie consent'' OR
+track* consent OR
+consent management* OR
+opt*out OR
+opt* out]
+\end{keywordbox}
+\vspace{-3mm}
+
+%%
+\vspace{-3mm}
+\subsection{Thematic Literature Analysis}
+\label{sec:thematic-analysis}
+%%
+
+\vspace{-1mm}
+We consider a paper to be a \textit{tracking technique} paper if it provides an in-depth or foundational understanding of a specific tracking mechanism (e.g., first or reference paper on a technique).
+%
+Similarly, a \textit{tracking defense} paper comprises research that builds a system or an approach to block, prevent, or defend against a tracking technique, while \textit{regulatory compliance} research discusses different aspects of public policies (i.e., privacy regulation, standard, or guideline), their enforcement, and perhaps limitations.
+%
+Other papers focusing on measuring the prevalence or impact of different tracking techniques are classified as \textit{measurement} research and used throughout this SoK to support systematization of advances in web tracking.
+%
+This thematic organization is available as part of our artifact (see our~\refopenscience{sec:open-science} statement).
+
+%%
+We complement our systematization of research-based tracking defenses with industry-based ones by performing a systematic review of changelogs and release notes for each version of five popular browsers---Brave, Google Chrome, Microsoft Edge (including former Internet Explorer), Mozilla Firefox, and Apple Safari---since their creation.
+%
+Specifically, we extract tracking defense related features across stable versions of browsers based on the description of changes and apply our defense-specific systematization criteria from~\autoref{tab:systematization-criteria} to each defense technique.
+%
+For each tracking technique and defense technique identified, we also find and associate community-built defenses (if any).
+
+
+\vspace{-4mm}
+\section{Need for Fingerprinting}
+\label{sec:need-for-fingerprinting}
+
+%%
+\vspace{-2.5mm}
+Constructively, fingerprinting can be thought of as a form of intrusion detection.
+%
+% Web applications can learn about the browsing environment or behavior of their first-party users and associate it with specific user identities~\cite{LinPhishSheepsClothing2022}.
+%
+For example, a website can learn that the user is using a smartphone with specific dimensions or a desktop browser with a specific kind of GPU.
+%
+If the user's credentials are ever stolen and an attacker attempts to login to that service, the service can extract the attacker's fingerprint, observe a major difference against fingerprints from prior sessions, and request additional authentication data from the attacker (e.g., OTP). % one-time password).
+%
+The same techniques can be constructively used to differentiate real users from malicious bots or attackers engaging in ad fraud.
+%
+In practice, online services commonly incorporate fingerprinting-derived signals into broader abuse-mitigation pipelines to detect automated account creation, credential stuffing, and spam. 
+%
+These signals are typically combined with behavioral features and rate-limiting mechanisms, enabling services to adapt authentication requirements based on assessed risk and maintaining service integrity in adversarial environments where traditional identifiers are unreliable.
+
+%%
+Destructively, the same techniques that can identify user-impersonating attackers and bots, are turned against users who wish to remain anonymous.
+%
+With fingerprinting, a web app may be able to determine that a certain anonymous user is in fact eponymous, since their browser fingerprint matches that of a known user on the same platform.
+%
+This undesired re-identification occurs despite user's attempt to hide by deleting cookies or using the private mode.
+%
+Fingerprinting can be abused to link cross-site visits, even with 3P cookies disabled.

@@ -2,8 +2,7 @@
 \usepackage{usenix}
 
 \input{imports}
-
-
+\input{open-problems}
 
 %-------------------------------------------------------------------------------
 \begin{document}
@@ -15,104 +14,95 @@
 % make title bold and 14 pt font (Latex default is non-bold, 16 pt)
 \title{\Large \bf SoK: Advances and Open Problems in Web Tracking}
 
-\ifanonymous
-\author{\em Anonymous Authors}
-\else
 \author{
-{\rm Yash Vekaria}\\
-University of California, Davis
-\and
-{\rm Yohan Beugin}\\
-University of Wisconsin–Madison
-\and
-{\rm Shaoor Munir}\\
-University of California, Davis
-\and
-{\rm Güneş Acar}\\
-Radboud University
-\and
-{\rm Nataliia Bielova}\\
-Inria Centre at Université Côte d’Azur
-\and
-{\rm Steven Englehardt}\\
-Independent Researcher
-\and
-{\rm Umar Iqbal}\\
-Washington University in St. Louis
-\and
-{\rm Alexandros Kapravelos}\\
-North Carolina State University
-\and
-{\rm Pierre Laperdrix}\\
-Centre National de la Recherche Scientifique (CNRS)
-\and
-{\rm Nick Nikiforakis}\\
-Stony Brook University
-\and
-{\rm Jason Polakis}\\
-University of Illinois Chicago
-\and
-{\rm Franziska Roesner}\\
-University of Washington
-\and
-{\rm Zubair Shafiq}\\
-University of California, Davis
-\and
-{\rm Sebastian Zimmeck}\\
-Wesleyan University
-} % end author
-\fi
+{\rm Yash Vekaria$^\star$~\ucDavis{}}, 
+{\rm Yohan Beugin$^\star$~\uwMadison{}}, 
+{\rm Shaoor Munir~\ucDavis{}}, 
+{\rm Gunes Acar~\radboud{}}, 
+{\rm Nataliia Bielova~\inria{}}, \\
+{\rm Steven Englehardt~\independent{}}, 
+{\rm Umar Iqbal~\washU{}},
+{\rm Alexandros Kapravelos~\ncstate{}},   
+{\rm Pierre Laperdrix~\cnrs{}},\\
+{\rm Nick Nikiforakis~\stonybrook{}},
+{\rm Jason Polakis~\uic{}},
+{\rm Franziska Roesner~\uwashington{}},
+{\rm Zubair Shafiq~\ucDavis{}}, 
+{\rm Sebastian Zimmeck~\wu{}}\\
+%
+\ucDavis{}~\small{University of California, Davis, USA}\hfill{}
+\uwMadison{}~\small{University of Wisconsin–Madison, USA}\hfill{}
+\radboud{}~\small{Radboud University, Netherlands}\\
+\inria{}~\small{Inria Centre at Université Côte d’Azur, France}\hfill{}
+\independent{}~\small{Independent Researcher, USA}\hfill{}
+\washU{}~\small{Washington University in St. Louis, USA}\\
+\ncstate{}~\small{North Carolina State University, USA}\hfill{}
+\cnrs{}~\small{Centre National de la Recherche Scientifique, France}\hfill{}
+\stonybrook{}~\small{Stony Brook University, USA}\\
+\uic{}~\small{University of Illinois Chicago, USA}\hfill{}
+\uwashington{}~\small{University of Washington, USA}\hfill{}
+\wu{}~\small{Wesleyan University, USA}
+}
 
 \maketitle
 
+\AddToHookNext{shipout/foreground}{%
+  \put(0.5\paperwidth,-0.8in){%
+    \makebox[0pt][c]{\textit{The full extended version of this SoK is available at} \url{https://arxiv.org/abs/2506.14057}}}}
+
+\begingroup\renewcommand\thefootnote{$\star$}
+\footnotetext{Equal contribution.}
+\endgroup
+
 %-------------------------------------------------------------------------------
 \begin{abstract}
-\input{short-version/00-abstract}
+\input{00-abstract}
 \end{abstract}
 
-\input{short-version/01-introduction}
-\input{short-version/02-background}
-\input{short-version/03-methodology}
-\input{short-version/04-tracking-techniques}
-\input{short-version/05-tracking-mitigations}
-\input{short-version/06-regulations}
-\input{short-version/07-discussion}
-\input{short-version/08-conclusion}
+\vspace{-.5\baselineskip}
+\section*{Extended Version}
+\label{extended-version}
+{
+\color{blue}
+\vspace{-\baselineskip}
+Due to page limit constraints for this camera-ready version, we refer readers to the complete extended version of our SoK available at \url{https://arxiv.org/abs/2506.14057}.
+\vspace{-.5\baselineskip}
+}
+
+\input{camera-ready/01-introduction}
+\input{camera-ready/02-background}
+\input{camera-ready/03-methodology}
+\input{camera-ready/04-tracking-techniques}
+\input{camera-ready/05-tracking-mitigations}
+\input{camera-ready/06-regulations}
+\input{camera-ready/07-concluding-remarks}
 
 %-------------------------------------------------------------------------------
-% \section*{Acknowledgments}
-%-------------------------------------------------------------------------------
-
-\ifanonymous
-% Anonymized for review.
-\else
+\vspace{-4mm}
 \section*{Acknowledgments}
+\vspace{-3mm}
 \input{acknowledgment}
-\fi
 
 %-------------------------------------------------------------------------------
 % optional clearing of the page
 % \cleardoublepage
 \appendix
+\vspace{-5mm}
 \section*{Ethical Considerations}
-% \textbf{Papers in-scope for USENIX Security frequently, if not always, have both ethical considerations and implications that should be addressed prior to conducting research. We strongly encourage that you use this appendix, up to one page, to explain the ethical considerations of your work.}
-\input{appendix/ethics}
+\input{camera-ready/ethics-short}
 
-% optional clearing of the page
-% \cleardoublepage
 
+\vspace{-5mm}
 \section*{Open Science}
-% \textbf{Within up to one page, this appendix must list all artifacts necessary to evaluate the contribution of the paper and make clear how the review committees can access each artifact. See the Call for Papers for details.}
-\input{appendix/open-science}
+\vspace{-3mm}
+\input{camera-ready/open-science}
 
-% optional clearing of the page
-% \cleardoublepage
+\bibliographystyle{camera-ready/custom-style}
+{\footnotesize
+\bibliography{camera-ready/cr-refs,camera-ready/refs-additional}
+}
 
-\bibliographystyle{custom-style}%plainurl
-\bibliography{refs}
-
-% \appendix
-% \cleardoublepage
-\input{appendix/sok-methodology}
+\input{camera-ready/table-artifact-systematization}
+\input{camera-ready/appendix}
 
 \end{document}

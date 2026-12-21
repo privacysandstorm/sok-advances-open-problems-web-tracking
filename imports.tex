@@ -12,7 +12,7 @@
 \usepackage{subcaption}
 % \usepackage[hidelinks]{hyperref}
 \RequirePackage{doi}
-\usepackage{comment}
+% \usepackage{comment}
 \usepackage{amssymb}
 \usepackage{fancyhdr}
 \usepackage{pifont} %dingautolist 
@@ -29,6 +29,10 @@
 \newcommand{\refappendix}[1]{\hyperref[#1]{Appendix~\ref*{#1}}}
 \newcommand{\refethics}[1]{\hyperref[#1]{Ethical Considerations}}
 \newcommand{\refopenscience}[1]{\hyperref[#1]{Open Science}}
+\newcommand{\refextended}[1]{{\hypersetup{linkcolor=blue}\hyperref[extended-version]{#1}}}
+% \newcommand{\refextended}[1]{\hyperref[#1]{Extended Version}}
+
+
 
 % \renewcommand{\algorithmautorefname}{Algorithm}
 
@@ -49,33 +53,15 @@
 }
 \newcommand{\xmark}{\ding{55}}%
 
-% \usepackage{xspace}
-% % Add a period to the end of an abbreviation unless there's one
-% % already, then \xspace.
-% \makeatletter
-% \DeclareRobustCommand\onedot{\futurelet\@let@token\@onedot}
-% \def\@onedot{\ifx\@let@token.\else.\null\fi\xspace}
-
-% \def\eg{e.g\onedot}\def\Eg{E.g\onedot}
-% \def\ie{i.e\onedot} \def\Ie{I.e\onedot}
-% \def\cf{c.f\onedot} \def\Cf{C.f\onedot}
-% \def\etc{etc\onedot} \def\vs{vs\onedot}
-% \def\wrt{w.r.t\onedot} \def\dof{d.o.f\onedot}
-% \def\etal{et al\onedot}
-% \makeatother
 
 \newcommand{\todo}[1]{\textcolor{red}{[#1]}}
 \newcommand{\subscript}[2]{$#1 _ #2$}
 
 \setlength{\doublerulesep}{2.5pt}
 
-\newif{\ifanonymous}
-\anonymoustrue{} % hide or show authors and other parts of the paper that should not appear at submission time
-
-
 %% Gaps and Open Problem Boxed Frame
-\newcommand{\gap}{\textbf{Gap}:}
-\newcommand{\openproblem}{\textbf{Open Problem}:}
+\newcommand{\gap}{\textbf{Emerging Gap:}}
+\newcommand{\openproblem}{\textbf{Open Problem:}}
 
 \usepackage[strict]{changepage}
 \usepackage{framed}
@@ -112,38 +98,37 @@
 \end{adjustwidth}\endMakeFramed%
 }
 
-% open problems
-\newenvironment{opbox}{%
-  \vspace{-8pt}%
-  \def\FrameCommand{%
-    {\color{darkred}\vrule width 2pt}%
-    \colorbox{lightred}%
-  }%
-  \MakeFramed{\advance\hsize-\width\FrameRestore}%
-  \noindent\hspace{-4.55pt}%
-  \begin{adjustwidth}{}{2pt}%
-  \openproblem%
-}
-{%
-\end{adjustwidth}\endMakeFramed%
-\vspace{-8pt}%
-}
 
 
-% gaps
-\newenvironment{gapbox}{%
-  \def\FrameCommand{%
+% common gap and open problem box definition
+\newcounter{opcounter}
+
+\makeatletter
+\newcommand{\gapopbox}[3][]{%   % <-- [1] = optional label, #2 = gap, #3 = open problem
+  \refstepcounter{opcounter}
+  \begingroup
+  \setlength{\fboxsep}{4pt}% padding around content inside the colorbox
+  % \par\nointerlineskip\vspace{0pt}%
+  \noindent
+  \hbox{%
     {\color{darkgray}\vrule width 2pt}%
-    \colorbox{lightgray}%
-  }%
-  \MakeFramed{\advance\hsize-\width\FrameRestore}%
-  \noindent\hspace{-4.55pt}%
-  \begin{adjustwidth}{}{7pt}%
-  \gap%
+    \colorbox{lightgray}{%
+      \begin{minipage}{\dimexpr\linewidth-2pt-2\fboxsep\relax}%
+        \gap~#2%
+      \end{minipage}}}%
+  \par\nointerlineskip
+  \noindent
+  \hbox{%
+    {\color{darkred}\vrule width 2pt}%
+    \colorbox{lightred}{%
+      \begin{minipage}{\dimexpr\linewidth-2pt-2\fboxsep\relax}%
+       \textbf{Open Problem~\arabic{opcounter}\ifx\relax#1\relax\else~[#1]\fi:}~#3%
+      \end{minipage}}}%
+  \par\nointerlineskip
+  \vspace{-8pt}%
+  \endgroup
 }
-{%
-\end{adjustwidth}\endMakeFramed%
-}
+\makeatother
 
 
 
@@ -202,10 +187,6 @@
 \newcommand{\iconBehavioral}{\raisebox{-0.15em}{\includegraphics[height=\iconsize]{figures/icons/behavioral.png}}}
 \newcommand{\iconSC}{\raisebox{-0.15em}{\includegraphics[height=\iconsize]{figures/icons/sc.png}}}
 
-\newcommand{\iconAdBlock}{\raisebox{-0.15em}{\includegraphics[height=\iconsize]{figures/icons/block.png}}}
-\newcommand{\iconCNAME}{\raisebox{-0.15em}{\includegraphics[height=\iconsize]{figures/icons/cname.png}}}
-
-
 
 \newcommand{\iconBlocklist}{\raisebox{-0.15em}{\includegraphics[height=\iconsize]{figures/icons/blocklist.png}}}
 \newcommand{\iconExtension}{\raisebox{-0.15em}{\includegraphics[height=\iconsize]{figures/icons/extension.png}}}
@@ -245,6 +226,20 @@
 \newcommand{\ec}{\cellcolor{cellempty}}
 \newcommand{\rh}{\rule[-0.9em]{0pt}{2.0em}}
 \newcommand{\cellsym}[1]{\parbox[c][2.0em][c]{\linewidth}{\centering #1}}
+
+
+
+
+
+% Tighter spacing between references
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \oldthebibliography{#1}%
+  \setlength{\itemsep}{0pt}%
+  \setlength{\parskip}{0pt}}
+
+\usepackage{etoolbox}
+\apptocmd{\thebibliography}{\vspace{-8mm}}{}{}
 
 
 

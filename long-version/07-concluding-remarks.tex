@@ -1,0 +1,68 @@
+\section{Concluding Remarks}
+\label{sec:remarks}
+
+\para{Privacy-preserving Advertising Paradigms}
+%
+The Privacy Sandbox from Google was the most recent and extensive industrial attempt to deprecate cross-site identifiers, by relying more heavily on on-device computation and the browser to mediate access.
+%
+However, achieving private, but useful, ad targeting and measurement is challenging, as illustrated by the significant privacy limitations of Google's proposals that have been uncovered.
+%
+FLoC, launched in an origin trial in 2021, was withdrawn within a few months over re-identification concerns~\cite{rescorlaTechnicalCommentsFLoC2021,berkePrivacyLimitationsInterestbased2022}.
+%
+It was replaced by the Topics API, whose privacy leakage was shown to worsen over time and to lead to re-identification of users as well~\cite{thomsonPrivacyAnalysisGoogles2023,jhaRobustnessTopicsAPI2023,beuginInterestdisclosingMechanismsAdvertising2024,beuginPublicReproducibleAssessment2024}.
+%
+FLEDGE (later renamed Protected Audience) moved ad auctions on-device to avoid disclosing interest-group membership entirely, but auction timing and outcome side-channels were found to lead to indirect leakage~\cite{calderonioFledgingWillContinue2024,aliNavigatingMurkyWaters2023,thomsonProtectedAudiencePrivacy2024,longEvaluatingGooglesProtected2024}.
+%
+Flaws in the design and browser implementation that can lead to abuse were reported as well in other Privacy Sandbox APIs~\cite{turatiLocalitySensitiveHashingDoes2023,senolUnveilingImpactUserAgent2023,wieflingPrivacyMeasureTurned2024,nisenoffExploitingSharedStorage2025,beuginLessonsAdoptionDeprecation2026}
+%
+Note that Apple's Private Click Measurement (a privacy-preserving alternative for ad-click attribution alone) and Private Relay (a proxy service for iCloud users) were also criticized for providing insufficient anonymity guarantees~\cite{thomsonAnalysisApplesPrivate2022,zohaibInvestigatingTrafficAnalysis2023}
+%
+By late 2025, Google deprecated most Privacy Sandbox APIs, leaving third-party cookies largely opt-in in Chrome~\cite{chavezUpdatePlansPrivacy2025,gribRiseFallGoogle2026} and showing that besides technical challenges, economic and other (misaligned) incentives also dominate in advertising~\cite{beuginTechnicalReportNeed2025,beuginLessonsAdoptionDeprecation2026}.
+%
+Ideally, browsers would coordinate work through the W3C's Private Advertising Technology Community Group (PATCG), chartered in 2021, rather than shipping mutually incompatible APIs.
+%
+Meta and Mozilla's Interoperable Private Attribution is currently under such incubation.
+
+\opprivacypreservingdesigns{}
+
+\vspace{4mm}
+\para{Tracking in Other Ecosystems}
+%
+While our focus was on web tracking, similar tracking mechanisms also exist in mobile apps and IoT ecosystems---using often a richer set of sensor information available via OS APIs rather than web APIs. Some key differences and similarities exist: reliance on cookies on the web and on device-level identifiers such as the Ad ID (known as \texttt{IDFA} on iOS, \texttt{AAID} on Android, or \texttt{TIFA} on Samsung Smart TVs), and vendors making different design choices across ecosystems. For instance, while Safari blocks third-party cookies by default, iOS instead asks permission to give access to device-level identifier. 
+%
+Google's Chrome and Android do not block by default third-party cookies or device-level identifiers, respectively.
+
+
+\para{AI as an Emerging Tracking Surface}
+%
+AI is beginning to reshape web tracking on multiple fronts.
+%
+Browsing behaviors are shifting as AI assistants navigate the web on behalf of users. This introduces a new context where account-linked identity meets rich conversational and behavioral signals otherwise not shared on the web~\cite{vekaria2025big}.
+%
+As AI platforms already embed trackers~\cite{jazlan2026tracking}, introduce ads in chatbots (e.g., ChatGPT), or use LLM to infer sensitive user attributes from ordinary browsing data~\cite{chenWhenAdsBecome2026}, harms and privacy concerns may amplify.
+%
+Browsers have a key role to play in ensuring security and privacy of novel AI integrations.
+
+\opaitrackingsurface{}
+
+\vspace{4mm}
+\para{Need for a Default Privacy-first Solution.}
+Decades after its introduction, web tracking still remains an \textit{archetypal cat-and-mouse game}.
+%
+Each incremental defense---whether a new browser policy or a regulatory ruling---quickly provokes an equally sophisticated evasion technique to track users.
+%
+This adversarial dynamic shows that purely reactive approaches cannot deliver privacy guarantees for online users.
+%
+\textit{Regulations alone are insufficient} as enforcement lags the speed of technical changes in evolving tracking mechanisms, and trackers often find tolerated gray zones to bypass regulations.
+% 
+Regulators and the measurement community need to collaborate to incorporate agile, evidence-driven auditing methods to avoid any oversight and ensure that regulations evolve competitively with the technical reality.
+%
+On the other hand, while \textit{browsers can be powerful gatekeepers, they provide an unreliable line of defense}.
+%
+Default protections vary widely across browser vendors, mitigations ship years after the issues are identified, and commercial incentives often result in more permissive designs.
+%
+Future research must therefore look beyond ``\textit{fix it in the browser}'' remedies and explore complementary approaches that truly safeguard users' privacy.
+%
+The current tracking landscape demands a \textbf{default privacy-first solution} where users can control their privacy.
+%
+By systematizing evolution of web tracking, its defenses, and regulatory compliance, this SoK calls for a privacy-first web in which tracking is systematically measured and proactively audited, while users remain in control of their data by default.

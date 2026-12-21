@@ -28,14 +28,12 @@ You can find the extended and living version of the SoK in PDF format in the [la
 Please cite the following preprint if you are using this paper in academic research:
 
 ```bibtex
-@misc{sokAdvancesOpenProblemsWebTracking2025,
+@inproceedings{sokAdvancesOpenProblemsWebTracking2027,
       title = {SoK: Advances and Open Problem in Web Tracking},
       author = {Yash Vekaria and Yohan Beugin and Shaoor Munir and Gunes Acar and Nataliia Bielova and Steven Englehardt and Umar Iqbal and Alexandros Kapravelos and Pierre Laperdrix and Nick Nikiforakis and Jason Polakis and Franziska Roesner and Zubair Shafiq and Sebastian Zimmeck},
-      year = {2025},
-      month = june,
-      eprint = {2506.14057},
-      publisher = {arXiv},
-      doi = {10.48550/arXiv.2506.14057},
-      archivePrefix={arXiv},
+      year = {2027},
+      month = aug,
+      booktitle = {36th USENIX Security Symposium (USENIX Security 2027)},
+      doi    = {10.48550/arXiv.2506.14057}
 }
 ```

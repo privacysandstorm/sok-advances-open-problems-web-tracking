@@ -3,13 +3,14 @@
     \centering
     \caption{Comparison overview to prior SoK and survey papers related to web tracking. \iconCookie: Cookie-based, \iconURL: Navigational,\\ \iconFingerprint: Fingerprinting, \iconJS: JavaScript-based, \iconSC: Side-channels, \iconPrivacy: Privacy proposals. \protect\pie{180}: Partial coverage compared to our SoK.
      }
+    \vspace{-2mm}
     \label{tab:prior-work}
     \setlength{\tabcolsep}{2pt}
     \renewcommand{\arraystretch}{.7}
     \begin{tabular}{ccccccccccccc}
     \toprule
     & & & \multicolumn{3}{c}{\footnotesize\textbf{Tracking}} & & \multicolumn{3}{c}{\footnotesize\textbf{Defenses}}\\
-    \footnotesize\textbf{Work} & \footnotesize\textbf{Year} & \footnotesize\textbf{Scope}&\rot{\footnotesize\textbf{Stateful}} &\rot{\footnotesize\textbf{Stateless}} &\rot{\footnotesize\textbf{Mixed}} &\footnotesize\textbf{Techniques} &\rot{\footnotesize\textbf{Industry}} &\rot{\footnotesize\textbf{Research}} &\rot{\footnotesize\textbf{Community}} &\footnotesize\textbf{Regulations} &\rot{\footnotesize\begin{tabular}[c]{@{}c@{}}\textbf{Future}\\ \textbf{Directions} \end{tabular}}
+    \footnotesize\textbf{Work} & \footnotesize\textbf{Year} & \footnotesize\textbf{Scope}&\rot{\footnotesize\textbf{Stateful}} &\rot{\footnotesize\textbf{Stateless}} &\rot{\footnotesize\textbf{Hybrid}} &\footnotesize\textbf{Techniques} &\rot{\footnotesize\textbf{Industry}} &\rot{\footnotesize\textbf{Research}} &\rot{\footnotesize\textbf{Community}} &\footnotesize\textbf{Regulations} &\rot{\footnotesize\begin{tabular}[c]{@{}c@{}}\textbf{Future}\\ \textbf{Directions} \end{tabular}}
     &\rot{\footnotesize\begin{tabular}[c]{@{}c@{}}\textbf{Nb Papers}\\ \textbf{Studied} \end{tabular}}\\
     \midrule
          Mayer et al.~\cite{mayerThirdPartyWebTracking2012} & 2012 & Third-party tracking and policy & \pie{180} & \pie{180} & \emptypie{} & \iconCookie~\iconURL~\iconFingerprint~\iconJS & \emptypie{} & \pie{180} & \pie{180} & EU \& US & \xmark & $\approx 65$\\
@@ -24,7 +25,7 @@
 
          Rokicki et al.~\cite{rokickiSoKSearchLost2021} & 2021 & JS timers-based attacks &\emptypie{} & \pie{360} & \emptypie{} & \iconJS~\iconSC & \pie{360} & \pie{360} & \emptypie{} & \xmark & \checkmark &$\approx30$\\
 
-         Stafeev et al.~\cite{stafeevSoKStateKrawlers2024} & 2024 & Crawlers' measurement methodology & \emptypie{} & \emptypie{} & \emptypie{} & \xmark & \emptypie{} & \emptypie{} & \emptypie{} & \xmark & \checkmark & $403 + 27$\\
+         Stafeev et al.~\cite{stafeevSoKStateKrawlers2024} & 2024 & Crawling algorithms & \emptypie{} & \emptypie{} & \emptypie{} & \xmark & \emptypie{} & \emptypie{} & \emptypie{} & \xmark & \checkmark & $403 + 27$\\
 
          Birrell et al.~\cite{birrellSoKTechnicalImplementation2024} & 2024 & Internet privacy regulations  & \emptypie{} & \emptypie{} & \emptypie{} & \xmark & \emptypie{} & \emptypie{} & \emptypie{} & Worldwide & \checkmark & $270$\\
 
@@ -34,4 +35,5 @@
          \textbf{Ours} & 2026 & Techniques, mitigations, regulations & \pie{360} & \pie{360} & \pie{360} & \iconCookie~\iconURL~\iconFingerprint~\iconJS~\iconSC~\iconPrivacy & \pie{360} & \pie{360} & \pie{360} & EU \& US & \checkmark & $255$\\
      \bottomrule
     \end{tabular}
+    \vspace{-4mm}
 \end{table*}

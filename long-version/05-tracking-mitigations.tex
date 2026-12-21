@@ -8,7 +8,6 @@
     \label{fig:evolution-defenses}
 \end{figure*}
 
-
 %%
 We systematize defenses against tracking techniques described in~\autoref{sec:tracking-techniques} across three dimensions in accordance with the criteria defined in~\autoref{tab:systematization-criteria}: \textit{industry-based}, \textit{research-based}, and \textit{community-based}.
 %
@@ -16,7 +15,7 @@ Following the methodology described in \autoref{sec:methodology} and \refappendi
 %
 Each defense technique is grouped by its goal either as \colorbox{cellred}{detection and blocking} or \colorbox{cellyellow}{signal reduction and obfuscation}. 
 %
-For industry-based and community-based defenses, we identify 12 techniques against stateful tracking (see \autoref{tab:stateful-tracking-defenses}) and 11 techniques against stateless tracking (see \autoref{tab:stateful-tracking-defenses}). 
+For industry-based and community-based defenses, we identify 12 techniques against stateful tracking (see \autoref{tab:stateful-tracking-defenses}) and 11 techniques against stateless tracking (see \autoref{tab:stateless-tracking-defenses}). 
 %
 We also systematize support of defense techniques across each browser (Edge, Firefox, Brave, Chrome, and Safari). 
 %
@@ -25,9 +24,9 @@ For research-based defenses, we identify 8 defense techniques described in \auto
 \autoref{tab:defense-mechanisms} maps each paper to these defense techniques.
 %
 Each defense technique across the three dimensions is also systematized based on artifact the defense is applied to and its deployment. 
-%%
-We organize this section similar to \autoref{sec:tracking-techniques}, by tracked state: defenses against \textit{stateful} tracking (\autoref{sec:stateful-defenses}), \textit{stateless} tracking (\autoref{sec:stateless-defenses}), and \textit{mixed} tracking (\autoref{sec:mixed-defenses}).
-% %
+%
+We organize this section similar to \autoref{sec:tracking-techniques}, by tracked state: defenses against \textit{stateful} tracking (\autoref{sec:stateful-defenses}), \textit{stateless} tracking (\autoref{sec:stateless-defenses}), and \textit{hybrid} tracking (\refappendix{sec:hybrid-defenses}).
+%
 Within each, based on who develops the defense, we systematize them under industry-, research-, and community-based defenses. 
 % %
 \autoref{fig:evolution-defenses} depicts the evolution of tracking defenses under a single timeline from 2000 to 2026. 
@@ -36,8 +35,6 @@ Within each, based on who develops the defense, we systematize them under indust
 %%
 \subsection{Defenses Against Stateful Tracking}
 \label{sec:stateful-defenses}
-
-% \input{tables/stateful-tracking-defenses}
 
 %%
 \subsubsection{Industry-based Defenses (\autoref{tab:stateful-tracking-defenses})}
@@ -63,11 +60,10 @@ Safari's ITP, introduced in 2017, used an on-device ML classifier to identify li
 %
 Firefox's ETP shipped off by default in 2018, on by default a year later, and added Total Cookie Protection in 2021, which partitions cookies per top-level site rather than blocking them outright~\cite{mdnThirdpartyCookiesPrivacy2024}.
 %
-Brave has blocked all third-party cookies and storage through Shields since its earliest developer preview, granting only ephemeral, per-session partitioned storage to third parties that need it~\cite{braveprivacyteamEphemeralThirdpartySite2021}.
+Brave has blocked all third-party cookies and storage through Shields since its earliest developer preview, granting only ephemeral, per-session partitioned storage to third-parties that need it~\cite{braveprivacyteamEphemeralThirdpartySite2021}.
 %
 Chrome has moved far more cautiously: it initially blocked third-party cookies only in Incognito by default, introduced CHIPS as an opt-in partitioned-cookie attribute in 2023, and after repeated delays abandoned its plan to deprecate third-party cookies altogether in 2024~\cite{chavezNewPathPrivacy2024}, leaving \texttt{SameSite} and the Storage Access API~\cite{mdnStorageAccessAPI2024} as its main developer-facing tools; Edge inherits Chromium's defaults.
 %
-% Trackers may not always adhere to or use these mechanisms, however, and 
 Systematic testing of these cookie-blocking implementations has repeatedly uncovered bypass vectors via redirects, popups, and nested iframes~\cite{frankenWhoLeftOpen2018}.
 
 
@@ -77,15 +73,13 @@ Systematic testing of these cookie-blocking implementations has repeatedly uncov
 First-party cookies cannot be blocked without breaking site functionality, so browsers instead limit their lifetime.
 %
 Safari's ITP expires script-set first-party cookies after seven days (24 hours with link decoration) and applies CNAME and IP heuristics to unmask disguised third-party hosts~\cite{TrackingPreventionWebKit2020}; Brave applies equivalent caps and adds Forgetful Browsing to clear storage for sites the user stops visiting~\cite{bravePrivacyProtectionSecurity}; Chrome, Firefox, and Edge apply no equivalent first-party lifetime cap by default.
-%
-As third-party cookies are restricted, websites increasingly rely on a handful of \emph{identity providers} that combine first-party data with offline data (e.g., loyalty cards, point-of-sale) to construct proprietary \emph{identity graphs}, concentrating behavioral insights and eroding users' ability to maintain separate or pseudonymous personas, raising fresh antitrust and privacy challenges~\cite{TargetedAdvertisingAutorite2025,khanAmazonsAntitrustParadox2017,munirGooglesChromeAntitrust2024}.
 
-\begin{opbox}
-How can defenses detect, audit, or constrain opaque first-party data flows within the identity provider ecosystem, which enables persistent user tracking and identity continuity across contexts and devices?
-% and what metrics would meaningfully quantify the privacy risk they pose? 
-% Moreover, a user can still be linked through an email shared at checkout or a device ID leaked by a mobile app. What defense architectures could protect identity continuity across these contexts?
-\end{opbox}
+\oppagestateisolation{}
 
+
+%%
+\vspace{4mm}
+As third-party cookies are restricted, websites increasingly rely on a handful of \emph{identity providers} that combine first-party data with offline data (e.g., loyalty cards, point-of-sale) to construct proprietary \emph{identity graphs}, concentrating behavioral insights and eroding users' ability to maintain separate or pseudonymous personas~\cite{TargetedAdvertisingAutorite2025,munirGooglesChromeAntitrust2024} (see \autoref{sec:hybrid-techniques-cross-device}).
 
 %%
 \para{Removing or Limiting Navigational Parameters.}
@@ -119,21 +113,11 @@ Chrome ships no native filter-list blocking, and the Manifest V3 shift has curta
 %
 Against CNAME-cloaked trackers, Brave resolves CNAME for every sub-resource request and checks both requested and canonical domains against its filter lists~\cite{bravePrivacyProtectionSecurity}; Safari caps cookie lifetime to seven days when it detects a differing canonical domain~\cite{TrackingPreventionWebKit2020}, extended into Advanced Tracking and Fingerprinting Protection (ATFP) in 2023; Chrome, Edge, and Firefox ship no CNAME defense.
 
-
-%%
-\begin{opbox}
-CNAME cloaking, server-side implementations, and edge-compute proxies erase the first-/third-party origin boundary that every major browser defense relies on. What architectural primitive could replace it without requiring visibility into server-side data flows?
-\end{opbox}
-
-
+\opfirstpartyrequestattribution{}
 
 %%
 \subsubsection{Research-based Defenses (\autoref{tab:defense-goal-mechanism-taxonomy})}
 \label{sec:stateful-defenses-research}
-
-
-%%
-% We identify eight defense techniques listed in ~\autoref{tab:defense-goal-mechanism-taxonomy} from systematization of defense literature, grouped by its goal.
 
 %%
 \para{Detecting and Blocking Stateful Trackers.}
@@ -151,16 +135,10 @@ CookieGraph separated tracking cookies from functional ones via cookie-creation 
 On mobile, NoMoAds~\cite{shubaNoMoAdsEffectiveEfficient2018} and NoMoATS~\cite{shubaNoMoATSAutomaticDetection2020} intercepted app traffic through a local VPN and classified it from traffic features alone.
 
 
-%%
-\begin{opbox}
-% Current defenses make binary block-or-allow decisions, but the boundary between tracking and legitimate functionality is increasingly blurred, e.g., analytics improve accessibility, personalization enhances user experience, and fraud detection requires fingerprinting. 
-Can current defenses move from binary block/allow to enforcing purpose limitations---allowing data collection for a declared purpose while preventing its repurposing for cross-site tracking---and can such enforcement be made verifiable without trusting the data collector?
-\end{opbox}
-
-
+\opdynamicdefenses{}
+    
 %%
 \input{tables/defense-goal-mechanism-taxonomy}
-
 
 %%
 \para{Reducing or Obfuscating Signals for Stateful Trackers.}
@@ -197,29 +175,21 @@ Despite their ubiquity, these lists face structural limitations: they are mainta
 %%
 \para{Extensions and Tools.}
 %
-Adblock Plus, the earliest mainstream filter-list extension (2006), popularized browser-level ad blocking but drew criticism for its Acceptable Ads program, which whitelists certain ads in exchange for payment from advertisers.
+Adblock Plus, the earliest mainstream filter-list extension (2006), popularized browser-level ad blocking but drew criticism for its Acceptable Ads program, which whitelists certain ads in exchange for payment from advertisers~\cite{palantSemiauthoritativeSemicompleteHistory2017}.
 %
-uBlock Origin, the community's most widely deployed blocker, ships with EasyList, EasyPrivacy, and its own curated filters, and also added CNAME uncloaking on Firefox in 2019 to unmask cloaked trackers that no mainstream browser could detect natively---though Chrome's Manifest V3 transition removed it from the Chrome Web Store in 2025 by disabling the dynamic request-rule APIs it depended on.
+uBlock Origin, the community's most widely deployed blocker, ships with EasyList, EasyPrivacy, and its own curated filters~\cite{snyderWhoFiltersFilters2020}, and also added CNAME uncloaking on Firefox in 2019 to unmask cloaked trackers that no mainstream browser could detect natively~\cite{daoCNAMECloakingBasedTracking2021}---though Chrome's Manifest V3 transition removed it from the Chrome Web Store in 2025 by disabling the dynamic request-rule APIs it depended on.
 %
-Other extensions occupy complementary niches: AdGuard maintains its own filter lists alongside EasyList compatibility and ships as both extension and standalone network-level application, Privacy Badger learns tracker behavior from cross-site request patterns rather than static lists, Ghostery's open-sourced engine powers the public WhoTracks.me dataset, and NoScript blocks all JS by default unless explicitly permitted.
+Other extensions occupy complementary niches: AdGuard maintains its own filter lists alongside EasyList compatibility~\cite{snyderWhoFiltersFilters2020} and ships as both extension and standalone network-level application~\cite{adguardrteamScriptletsWikiAboutscriptletsmd}, Privacy Badger learns tracker behavior from cross-site request patterns rather than static lists, Ghostery's open-sourced engine powers the public WhoTracks.me dataset~\cite{karajWhoTracksMeShedding2019}, and NoScript blocks all JS by default unless explicitly permitted~\cite{noscriptNoScriptSecuritySuite}.
 %
-At the network layer, Pi-hole and NextDNS block tracking domains via DNS, and ClearURLs strips known tracking parameters before requests are made.
+At the network layer, Pi-hole~\cite{piholePiholeDocumentation} and NextDNS block tracking domains via DNS~\cite{nextdnsNextDNS}, and ClearURLs strips known tracking parameters before requests~\cite{munirPURLSafeEffective2024}. %are made.
 
 
-%%
-\begin{opbox}
-Every defense---browser defaults, research prototypes, or extension---is evaluated in isolation, %against its own threat model and dataset, 
-yet users run them in combination. 
-% No framework measures the aggregate tracking resistance a layered defense stack actually provides or identifies the gaps between them. 
-Can we develop a reproducible framework that measures aggregate tracking resistance under realistic defense compositions?
-\end{opbox}
+\optestbeddefenses{}
 
-
+    
 %%
 \subsection{Defenses Against Stateless Tracking}
 \label{sec:stateless-defenses}
-
-% \input{tables/stateless-tracking-defenses}
 
 
 %%
@@ -237,11 +207,11 @@ Yet, no browser found a way to close this surface without a utility cost, and ve
 %%
 \para{Reducing IPUA Exposure.}
 %
-Safari's iCloud Private Relay, Chrome's IP Protection (now discontinued), and Brave's Tor-routed private windows each route traffic through independent relays so that neither the destination nor the relay operator can link a request to a user's real IP address.
+Safari's iCloud Private Relay~\cite{appleICloudPrivateRelay2021}, Chrome's IP Protection (now discontinued)~\cite{googleIPProtectionPrivacy2024}, and Brave's Tor-routed private windows each route traffic through independent relays so that neither the destination nor the relay operator can link a request to a user's real IP address~\cite{braveWhatPrivateWindowTor,perryDesignImplementationTor2013}.
 %
-On the User-Agent side, vendors have frozen the minor version out of the string and shipped User-Agent reduction across Chrome, Edge, and Firefox.
+On the User-Agent side, vendors have frozen the minor version out of the string and shipped User-Agent reduction across Chrome, Edge, and Firefox~\cite{weissIntentDeprecateFreeze2020}.
 %
-MAC address randomization, now standard on mobile, closes off a comparable network-layer identifier.
+MAC address randomization, now standard on mobile, closes off a comparable network-layer identifier~\cite{aospMACRandomizationBehavior}.
 
 
 %%
@@ -260,41 +230,29 @@ Because normalization makes all users look alike while randomization only makes 
 Chrome's Privacy Budget proposal~\cite{lasseyMikewestPrivacybudget2019}, meant to bound per-tracker API exposure, was discontinued due to concerns about website breakage and risk of exposing additional tracking surface~\cite{snyderBraveFingerprintingPrivacy2019,rescorlaTechnicalCommentsPrivacy2021,leflerWhatHappenedPrivacy2024}.
 
 
-%%
-\begin{opbox}
-Can a perturbation scheme be designed with an output distribution provably indistinguishable from the natural device population?
-%
-% Randomization assumes a tracker cannot distinguish injected noise from a genuine signal on any single visit, yet a tracker observing across visits can average out the noise.
-%
-Could a browser bound the cumulative information any page extracts about a user across its entire interaction and enforce this bound natively?
-\end{opbox}
+\opperturbationfpapioutput{}
+
 
 
 %%
+\vspace{4mm}
 \para{Blocking JS, Tracking Scripts, or Mixed Scripts.}
 %
-Mozilla's anti-tracking policy forbids fingerprinting~\cite{mozillaSecurityTrackingPolicy2019}; Firefox blocks scripts detected to include fingerprinting code~\cite{englehardtFirefox72Blocks2020}.
+Mozilla's anti-tracking policy forbids fingerprinting~\cite{mozillaSecurityTrackingPolicy2019}; Firefox blocks scripts detected to include fingerprinting code~\cite{englehardtFirefox72Blocks2020}. 
 %
 Firefox and Edge use Disconnect's fingerprinting list to block scripts, Brave's Shields uses its PageGraph execution recorder, and Safari's ATFP blocks known fingerprinting scripts in Private Browsing.
 %
 Browsers also allow disabling JS per site, though only NoScript, described below, defaults to blocking it, at the cost of breaking any site whose functional and tracking code are bundled together.
 
+\opblockingmixedjs{}
+
 
 
 %%
+\vspace{4mm}
 \para{Side-channel Mitigations.}
 %
-Chrome, Edge, and Firefox further isolate cross-origin content into separate OS processes (Site Isolation and Firefox's Fission) but this introduces new timing side-channels, on top of the timer-precision reductions.
-
-
-%%
-\begin{opbox}
-How can browsers defend against emerging side channels, including XS-Leaks and cross-site signals exposed by CDNs, that persist even when traditional fingerprinting is mitigated?
-% Can the fingerprinting risk of an API be quantified during standardization, so that mitigations are designed into specifications rather than retrofitted?
-\end{opbox}
-
-
-
+Chrome, Edge, and Firefox isolate cross-origin content into separate OS processes (Site Isolation and Firefox's Fission)~\cite{reisSiteIsolationProcess2019} which introduces new timing side-channels, on top of timer-precision reductions~\cite{jinTimingBasedBrowsingPrivacy2022}.
 
 %%
 \subsubsection{Research-based Defenses (\autoref{tab:defense-goal-mechanism-taxonomy})}
@@ -339,13 +297,7 @@ Passive IPUA fingerprinting is harder to counter in the browser alone, so propos
 %
 Side-channel defenses draw on the same partitioning techniques used against stateful supercookies~\cite{jacksonProtectingBrowserState2006}, alongside systematic cross-browser XS-Leak testing~\cite{knittelXSinatorcomFormalModel2021} and network-level tracking detection from encrypted packet metadata~\cite{leeNettrackGenericWeb2023}.
 
-
-%
-\begin{opbox}
-% Instead of trying to make one user's fingerprint indistinguishable from noise, could a browser make it indistinguishable from thousands of other real, currently active devices, by drawing a plausible fingerprint from a live pool of population-wide values rather than generating synthetic noise? Such approach would trade the fragility of per-attribute spoofing for a $k$-anonymity guarantee grounded in an actual population, but would require browsers to cooperate on sharing or attesting to that population. % in the first place.
-Instead of trying to make one user's fingerprint indistinguishable from noise, could a browser draw a plausible fingerprint from a live pool of population-wide values and provide $k$-anonymity guarantee?
-\end{opbox}
-
+\opreducingfpsurface{}
 
 %%
 \subsubsection{Community-based Defenses (\autoref{tab:stateless-tracking-defenses})}
@@ -369,107 +321,4 @@ NoScript blocks JavaScript per site by default, eliminating essentially every st
 The EFF's Panopticlick project, and later the Markup's Blacklight and DuckDuckGo's Tracker Radar, have shifted the community's role from blocking alone to auditing, letting any user or researcher scan a site and see exactly which fingerprinting and tracking techniques it uses.
 
 
-%%
-% \begin{opbox}
-% TLS fingerprinting (JA3/JA4), HTTP/2 SETTINGS frames, and TCP/IP stack behavior fingerprint a device before any JavaScript executes and outside the reach of any browser extension or script-level defense. Mitigating these signals requires standardizing low-level protocol behavior across browsers and operating systems. What mechanism could drive this cross-vendor convergence without sacrificing the protocol-level optimizations each implementation depends on?
-% \end{opbox}
-
-
-
-
-
-
-\subsection{Defenses Against Mixed Tracking}
-\label{sec:mixed-defenses}
-
-
-\subsubsection{Industry-based Defenses}
-\label{sec:mixed-defenses-industry}
-
-
-\para{Against Cross-device and Cross-context Tracking.}
-%
-Deterministic cross-device tracking through shared login accounts is inherently difficult to defend against at the browser level, since the user has explicitly linked their devices by authenticating.
-%
-Browsers instead address the authentication pathway with purpose-built APIs: the Storage Access API, now shipped by all five major browsers, lets a third party request first-party-equivalent storage explicitly. Chrome and Edge additionally support Federated Credential Management (FedCM), which preserves single sign-on while preventing the identity provider from learning which relying party the user logs into. Brave blocks unrecognized identity providers by default.
-%
-On mobile, Apple's ATT framework has required explicit opt-in before an app can access the device's advertising identifier since iOS 14.5, and Google's Privacy Sandbox for Android proposed similar restrictions before being abandoned.
-%
-However, WebViews and in-app browsers share few of the standalone browser's tracking defenses---no extension support, no storage partitioning, no filter-list blocking---leaving users exposed in these embedded contexts.
-
-\begin{opbox}
-In cases such as WebViews and in-app browsers, can browser-level tracking protections be extended to embedded rendering engines, or does defense in these contexts require OS-level enforcement that applies regardless of which engine serves the page?
-\end{opbox}
-
-
-%%
-\subsubsection{Research-based Defenses}
-\label{sec:mixed-defenses-research}
-
-
-
-%%
-\para{Hardening the Identity Layer.}
-%
-Because cross-device and authentication-based tracking often runs through a shared identity provider, several proposals harden that layer directly.
-%
-SPRESSO inserts a forwarder between the relying party and the identity provider so the provider cannot learn which site a user logs into~\cite{fettSPRESSOSecurePrivacyRespecting2015}, encrypted access logging lets a service audit device access without retaining a persistent identifier~\cite{ortegaperezEncryptedAccessLogging2025}, and identity-system reform proposals re-architect national- and platform-level infrastructure to decouple shared identity from cross-service activity correlation~\cite{brandaoMendingTwoNationScale2015}.
-% so that the same identity across services does not let those services correlate a user's activity~\cite{brandaoMendingTwoNationScale2015}.
-
-
-%%
-\para{Cryptographic Advertising Proposals.}
-%
-A parallel line of work shows that measurements advertisers need such as conversion attribution and bid optimization, can be computed without either party learning individual user data.
-%
-Adnostic, Privad, and ObliviAd demonstrated this for on-device ad selection~\cite{toubianaAdnosticPrivacyPreserving2010,guhaPrivadPracticalPrivacy2011,backesObliviAdProvablySecure2012}, and Ibex later extended the guarantee to conversion attribution and bid optimization jointly using cryptographic aggregation~\cite{zhongIbexPrivacypreservingAd2022}.
-%
-Few of these designs have been adopted by browser vendors, largely due to computation and coordination costs, but they remain the clearest evidence that interest-based advertising does not inherently require disclosing anything about an individual user.
-
-
-%%
-\subsubsection{Community-based Defenses}
-\label{sec:mixed-defenses-community}
-
-
-\para{Universal Opt-out Signals.}
-%
-Several attempts were made at implementing opt out and consent signals for users to communicate their privacy preferences to services. However, the adoption and enforcement of such signals by both senders and recipients is an unresolved coordination problem~\cite{hilsPrivacyPreferenceSignals2021}.
-
-%%
-\noindent
-\textit{Platform for Privacy Preferences Project (P3P)}~\cite{reaglePlatformPrivacyPreferences1999,cranorPlatformPrivacyPreferences2002,byersSearchingPrivacyDesign2005,cranorPlatformPrivacyPreferences2006} enabled websites to communicate their privacy practices to users in a standardized and fine-grained format.
-%
-The P3P specification was published by the W3C in 2002, but was rapidly criticized for being too complex to implement or understand.
-%
-Its utility was limited by the low number of sites that (a) were adopting it~\cite{cranorUseP3PUser2002} and (b) actually implementing it correctly~\cite{cranorAnalysisP3PDeployment2003} without (c) misleading users~\cite{leonTokenAttemptMisrepresentation2010}.
-%
-Ultimately, the P3P specification was officially obsoleted by the W3C in 2018.
-%
-Advanced Data Protection Control~\cite{sustainablecomputinglabAdvancedDataProtection2022} applies a P3P-like approach to the GDPR, though, similar to P3P, exposes a large fingerprinting surface exploitable by probabilistic trackers (see \autoref{sec:stateless-tracking}).
-
-\noindent
-\textit{Do Not Track (DNT)}~\cite{fieldingTrackingPreferenceExpression2019}, proposed in 2009 as a binary opt out signal, was adopted by every major browser but was never given legal force.
-%
-Indeed, CalOPPA, which influenced the design of DNT, only requires online services to say whether or not they respect it~\cite{CaliforniaCodeBPC2003}.
-%
-In 2023, a decision of the Landgericht Berlin---forbidding LinkedIn from ignoring DNT signals and users' decision through them to opt-out from tracking~\cite{CourtProhibitsLinkedins2023}---revitalized a bit DNT.
-%
-The W3C working group for DNT closed in 2019 without industry consensus.
-
-\noindent\textit{Global Privacy Control (GPC)}~\cite{zimmeckGlobalPrivacyControl2024} can be viewed as a successor to DNT, but succeeds where DNT failed by being legally enforceable: California's 2022 settlement with Sephora~\cite{bontaAttorneyGeneralBonta2022} established that ignoring GPC violates the CCPA~\cite{attorneygeneralbecerraCCPARequiresBusinesses2021}, and Colorado has since imposed a similar requirement in 2024~\cite{coloradodepartmentoflawUniversalOptOutShortlist2024}.
-%
-Additional recognition of universal opt outs by states like Connecticut, Montana, Oregon, and Texas is driving broader adoption than DNT ever achieved, although adoption is still slow despite people finding the signal useful and usable~\cite{zimmeckUsabilityEnforceabilityGlobal2023,zimmeckGeneralizableActivePrivacy2024,azizJohnnyStillCant2024}.
-%
-DuckDuckGo, Brave, and Firefox send GPC by default; Chrome added support only in 2026~\cite{googleGlobalPrivacyControl2025}.
-%
-Note that even though websites may offer other implementations to their users such as opt-out links, these regulations still ask website publishers to equally respect GPC.
-%
-GPC can also be used to generalize an opt out choice from one site towards a set of others where laws do not allow GPC to be turned on by default~\cite{zimmeckGeneralizableActivePrivacy2024}.
-%
-As GPC is not tied to any single storage or fingerprinting mechanism, it acts as a cross-cutting signal that covers every technique discussed in this SoK, given a site honors it.
-
-\begin{opbox}
-The applicability of GPC in the EU within ePD and GDPR context is an open discussion~\cite{berjonGPCGDPR2021,bielovaEffectDesignPatterns2024
-}. Will EU regulators incorporate GPC as an opt-out signal?
-\end{opbox}
+\opautobreakage{}

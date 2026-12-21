@@ -1,17 +1,17 @@
 \section{Background \& Prior Work}
 
-We assume general familiarity with the Web client-side architecture~\cite{shklarWebApplicationArchitecture2009}, protocols~\cite{HighPerformanceBrowsera}, and browser design~\cite{WebTechnologyDevelopers2025} (see~\refappendix{sec:appendix-background} for a brief overview of these concepts).
+We assume general familiarity with the Web client-side architecture~\cite{shklarWebApplicationArchitecture2009}, protocols~\cite{HighPerformanceBrowsera}, and browser design~\cite{WebTechnologyDevelopers2025}.
 
-\subsection{Threat Model of Web Tracking}
-\label{sec:threat-model}
 
 \para{Browser's Security Model: Context-Origin Boundaries.}
-% A typical website is composed of a primary HTML document embedded with numerous inline or external resources fetched from a \textit{first-party} or \textit{third-party} web server. Upon inclusion, these resources can exhibit different behaviors depending on their type, context, and origin.
-% %
-% By what is known as the \textit{Same-Origin Policy (SOP)}~\cite{mdnSameoriginPolicySecurity2024}, browsers tag and isolate content per origin, ensuring that code and data from different origins (or site groupings) cannot read, modify, or interfere maliciously with each other's state.
-% %
-% Additionally, browsers label each context with the origin of its active document to enforce context boundaries and isolate each context in terms of the DOM and JavaScript runtime. By default, code in one context cannot arbitrarily interfere with a document in another context, especially if their origins differ.
-The browser's context model denotes that every document runs in a container (frame or window) that maintains its state (e.g., DOM, variables, scripts) separate from others, while the origin model associates the document with an origin determining the code’s privileges.
+A typical website is composed of a primary HTML document embedded with numerous inline or external resources fetched from a \textit{first-party} or \textit{third-party} web server. Upon inclusion, these resources can exhibit different behaviors depending on their type, context, and origin.
+% 
+By what is known as the \textit{Same-Origin Policy (SOP)}~\cite{mdnSameoriginPolicySecurity2024}, browsers tag and isolate content per origin, ensuring that code and data from different origins (or site groupings) cannot read, modify, or interfere maliciously with each other's state.
+% 
+Additionally, browsers label each context with the origin of its active document to enforce context boundaries and isolate each context in terms of the DOM and JavaScript runtime. By default, code in one context cannot arbitrarily interfere with a document in another context, especially if their origins differ.
+%
+The browser's context model denotes that every document runs in a container (frame or window) 
+that maintains its state (e.g., DOM, variables, scripts) separate from others, while the origin model associates the document with an origin determining the code’s privileges.
 %
 Thus, the browser uses both the origin and context to enforce policies---it isolates contexts from each other, and when an interaction is attempted, it checks the origins involved.
 %
@@ -21,7 +21,7 @@ Under the \textit{Same-Origin Policy (SOP)}~\cite{mdnSameoriginPolicySecurity202
 %%
 The threat model of web tracking comprises four main entities.
 %
-The \textbf{\textit{user}} is an individual accessing websites on the internet through their browser (also known as user agent~\cite{mdnUserAgentMDN2025}), seeking to keep their online behavior private or at least under control and hence considered the \textit{victim}.
+The \textbf{\textit{user}} is an individual accessing websites on the internet through their browser (also known as user agent~\cite{mdnUserAgentMDN2025}), seeking to keep their online behavior private or at least under control and hence considered the \textit{victim}. 
 %
 The \textbf{\textit{browser}} mediates all interactions between the user and the web content, enforcing context-origin policies and providing necessary functionality for webpages.
 %
@@ -55,9 +55,9 @@ Besides, a secondary goal may be to avoid detection and anti-tracking measures.
 %
 A tracker's capabilities are shaped by the web's architecture and browser's security model discussed above.
 %
-To achieve their goals, an adversary's capabilities can be explained in context of \textit{inclusion}, \textit{collection}, \textit{storage}, and \textit{sharing} of the user data, subject to the browser's context-origin restrictions discussed in~\autoref{sec:threat-model}.
+To achieve their goals, an adversary's capabilities can be explained in context of \textit{inclusion}, \textit{collection}, \textit{storage}, and \textit{sharing} of the user data, subject to the browser's context-origin restrictions.
 %
-The adversary is considered capable enough to track users either in presence of the browser-enforced policies discussed in~\autoref{sec:threat-model} or by circumventing them.
+The adversary is considered capable enough to track users either in presence of the browser-enforced policies or by circumventing them.
 %
 \textbf{\textit{Inclusion} \symInclusion.}
 %
@@ -67,7 +67,7 @@ A third-party tracker could be embedded as an inline resource (e.g., image/scrip
 %
 \textbf{\textit{Execution} \symExecution.}
 %
-A tracker aims to collect user data through available browser features by executing JavaScript code within the context where it is embedded.
+A tracker aims to collect user data through available browser features by executing JavaScript code within the context where it is embedded. 
 %
 A script's execution privileges are tied to its context’s origin---implying that it always ``acts as'' whatever origin its document has.
 %
@@ -79,7 +79,8 @@ By including external scripts, the webpage implicitly declares that it trusts th
 %
 \textbf{\textit{Storage} \symStorage.}
 %
-Trackers may also read, write, or modify data in the user's browser storages such as \texttt{localStorage}, \texttt{sessionStorage}, \texttt{indexedDB}, which are partitioned by origin, as well as the cookie jar, which is scoped by domain (and path) rather than the full origin.
+Trackers may also read, write, or modify data in the user's browser storages, such as \texttt{localStorage}, \texttt{sessionStorage}, \texttt{indexedDB},
+which are partitioned by origin, as well as the cookie jar, which is scoped by domain (and path) rather than the full origin.
 %
 Stored data can be accessed by the tracker in subsequent visits to either the same site or a different site.
 %
@@ -102,7 +103,7 @@ A tracker present outside the browser can also passively observe and analyze net
 We use this threat model to understand different web tracking mechanisms and their evolution over time.
 
 
-\subsection{Related Systematization Work}
+\para{Related Systematization Work.}
 %
 Over the years, the web tracking community has produced a considerable amount of findings.
 %

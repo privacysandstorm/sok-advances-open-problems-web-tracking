@@ -1,0 +1,95 @@
+\section{Regulations \& Compliance}
+\label{sec:regulations}
+
+In this section, we describe the enactment and evolution of EU and US privacy regulatory actions (overview in~\autoref{fig:evolution-defenses}).
+%
+We start by curating the 34 research papers identified in~\autoref{sec:methodology} to systematize the different regulations and standards they cover (\refextended{Table 14}) according to~\autoref{tab:systematization-criteria}.
+%
+We map in~\refextended{Table 15} the mentioned policy aspects onto the six self-managed rights\footnote{For a taxonomy of privacy regulations rights and requirements see~\cite{birrellSoKTechnicalImplementation2024}.} granted by regulations and their applicability in the EU and US (California) contexts.
+%
+Then, we categorize the suggested limitations with respect to compliance in \autoref{tab:regulations-compliance}.
+
+
+\vspace{-3mm}
+\subsection{Regulatory Actions}
+
+\textbf{In the EU.}
+\label{sec:eu-regulations}
+%
+First data protection national laws were established in the late 1970s, followed by the EU Data Protection Directive in 1995, and the GDPR applicable to all EU members in 2018. 
+%
+Personal EU-US data transfers are currently regulated by the EU–US Data Privacy Framework.
+%
+The ePrivacy Directive (ePD, 2002, amended in 2009) requires a valid user’s consent before \textit{``storing of information’’}.
+%
+This notion was redefined by GDPR by setting higher-level legal requirements~\cite{santosAreCookieBanners2020}.
+%
+EU regulators continuously update their national laws and compliance guidelines to further interpret and implement the ePD~\cite{Bielova2024-zr}.
+% 
+EU laws like the Digital Markets Act set up rules on valid consent for major \textit{``gatekeeper’’} companies and the Digital Services Act on dark patterns and advertising for platforms.
+%
+Currently, the Digital Omnibus proposal aims to amend, simplify, and optimize the EU's digital rulebook to reduce compliance burden and increase EU competitiveness.
+%
+\newline
+%%
+\textbf{In the US.}
+\label{sec:us-regulations}
+%
+States enact their own privacy legislation: California passed the CCPA (2020) and CPRA (2023), soon followed by other states~\cite{birrellSoKTechnicalImplementation2024,vannortwickSettingBarLow2022} as depicted in~\autoref{fig:evolution-defenses}.
+%
+Only a few narrow privacy laws exist at the federal level.
+%
+Thus, apart from mandatory provisions, the notice and choice principle, implemented via privacy policies, governs what a recipient of personal information can do with it~\cite{zimmeckInformationPrivacyLaw2013}. 
+% 
+Additionally, under its jurisdiction, the FTC can consider privacy policies that misrepresent a business's data handling practices as unfair or deceptive, affecting commerce.
+%
+In California, recent changes to CCPA via CPRA may negatively impact the usability, scope, and visibility of the right to opt-out of sale~\cite{charatanTwoStepsForward2024}.
+%
+\newline
+%%
+\textbf{Policy-oriented Solutions.}
+\label{sec:policy-solutions}
+Several attempts were made at policy-oriented protocols through opt-out signals (see~\refextended{Appendix C.2.3}) or by the industry with the Data Rights Protocol, GDPR consent (TCF), or CCPA compliance frameworks---whose efforts remain in early stages~\cite{byersSearchingPrivacyDesign2005,hilsMeasuringEmergenceConsent2020,matteCookieBannersRespect2020,hilsPrivacyPreferenceSignals2021,azizJohnnyStillCant2024}.
+
+\opriskregulationupdate{}
+
+\subsection{Regulatory Compliance}
+
+\textbf{EU Regulators.} In the Planet49 case~\cite{bouhoulaAutomatedLargeScaleAnalysis2024}, the highest court in the EU (CJEU) established legal precedent by declaring pre-ticked boxes in consent design interfaces illegal. Similarly the French CNIL
+found that consent banners must offer a reject option on the first layer~\cite{bielovaEffectDesignPatterns2024},
+and companies have been fined for setting cookies prior to consent~\cite{sunGDPRxivEstablishingState2023,marjanovDataSecurityGround2023}.
+%
+\newline
+%%
+\textbf{US Regulators.} Through its enforcement actions over the years, the FTC has effectively created a body of common law of privacy~\cite{soloveFTCNewCommon2013}.  
+%
+Similarly, state attorney generals increased their regulatory activity based on new state privacy laws~\cite{azizJohnnyStillCant2024}.
+%
+\newline
+%%
+\textbf{In Literature.} Various studies have shown that many websites' actual behaviors are not compliant with their own privacy policies~\cite{libertAutomatedApproachAuditing2018,manandharAutomatedRegulationAnalysis2024}, or do not respect or register users’ consent correctly~\cite{sanchezrolaCanIOptOutYet2019,matteCookieBannersRespect2020,bouhoulaAutomatedLargeScaleAnalysis2024,vannortwickSettingBarLow2022,birrellSoKTechnicalImplementation2024,Kanc-etal-25-PETs,liuOptedOutTracked2024}.
+%
+Researchers also studied the effects of GDPR, CCPA, or both on (a) privacy policies, noting improved transparency and undesired reduction of specificity in some updates~\cite{lindenPrivacyPolicyLandscape2020,hosseiniBilingualLongitudinalAnalysis2024,cuiUnderstandingPrivacyNorms2025}, (b) business practices related to incomplete data redaction~\cite{luWHOISWHOWASLargeScale2021} and deletion requests~\cite{ruppLeaveNoData2022,dimartinoRevisitingIdentificationIssues2022,mehrnezhadHowCanWould2022,jordanVICEROYGDPRCCPAcompliant2023}, and (c) non compliance of consent management platforms (CMPs) with the right to consent or opt-out~\cite{azizJohnnyStillCant2024,papadogiannakisUserTrackingPostcookie2021,bollingerAutomatingCookieConsent2022,tothDarkPatternsManipulation2022,biselliSupportingInformedChoices2024}
+
+\opothercomplianceunderstudied{}
+
+\vspace{2mm}
+\subsection{Compliance Challenges}
+
+Multiple reasons explain such low compliance rates, we map them to the need to reconcile actors' \colorbox{cellpink}{incentives}, \colorbox{cellblue}{expectations}, and \colorbox{cellgreen}{responsibilities} (see~\autoref{tab:regulations-compliance}).
+
+\input{tables/regulations-compliance}
+
+%%
+\noindent\textbf{\colorbox{cellpink}{Incentives.}} A lack of incentive or knowledge from website publishers can lead to privacy compliance being overlooked when integrating third-parties or delegating consent management to CMPs---except when legal requirements or respective guidelines exist~\cite{utzPrivacyRarelyConsidered2023,Stov-etal-23-PETs}. In turn, embedded third-parties are placed in a privileged position, giving them access to user data, and may not act as transparently as desired resulting in the use of dark patterns or server-side tracking~\cite{tothDarkPatternsManipulation2022,grayDarkPatternsLegal2021,mehrnezhadHowCanWould2022}.
+%
+\textbf{\colorbox{cellblue}{Expectations.}} Better enforcement power from regulators is needed~\cite{bollingerAutomatingCookieConsent2022,vannortwickSettingBarLow2022,mehrnezhadHowCanWould2022,motiTargetedTroublesomeTracking2024}. However, regulators may not have the required manpower, financial resources, and dedicated technical departments~\cite{edpbContributionEDPBReport2023} to investigate that websites are compliant not just ``at the surface''~\cite{kyiInvestigatingDeceptiveDesign2023}. The research community could step in to fill this gap, but user studies and web measurement artifacts are not always specific enough to be used by policymakers in guidelines or as evidence of violations~\cite{bielovaEffectDesignPatterns2024,Bielova2024-zr,bouhoulaAutomatedLargeScaleAnalysis2024}. 
+This calls for closer collaboration to ensure compliance~\cite{saemannInvestigatingGDPRFines2022} and anticipate harms associated with future tracking techniques ~\cite{fouadDevilDetailsDetection2024,cuiUnderstandingPrivacyNorms2025,tothDarkPatternsManipulation2022,hoganMakingSensePrivate2026}.
+%
+Beyond legally-binding decisions, regulators can also perform more supportive actions such as clarifying legal aspects. For example, they could provide guidelines and endorse specific designs of compliant CMP interfaces~\cite{fouadMyCookiePhoenix2022,hosseiniBilingualLongitudinalAnalysis2024,hilsMeasuringEmergenceConsent2020,matteCookieBannersRespect2020,mehrnezhadHowCanWould2022}, consider CMPs as data controllers~\cite{papadogiannakisUserTrackingPostcookie2021,tothDarkPatternsManipulation2022}, clarify the website categories to which CCPA and CPRA apply to~\cite{vannortwickSettingBarLow2022,azizJohnnyStillCant2024,charatanTwoStepsForward2024} and the applicability of GPC in the EU context~\cite{zimmeckUsabilityEnforceabilityGlobal2023,zimmeckGeneralizableActivePrivacy2024,azizJohnnyStillCant2024}. Similarly, ambiguity should be lifted~\cite{hosseiniBilingualLongitudinalAnalysis2024,azizJohnnyStillCant2024}, such as around data deletion in the contexts of cookies respawning, legitimate interest exemption, or further data sharing with other third-parties~\cite{fouadMyCookiePhoenix2022,ruppLeaveNoData2022,ruppLeaveNoData2022}.
+%
+Browsers also have a more prominent role to play, as they can technically enforce in real time users' consent or opt-out preferences~\cite{papadogiannakisUserTrackingPostcookie2021,bollingerAutomatingCookieConsent2022,bouhoulaAutomatedLargeScaleAnalysis2024}, removing the need to rely on a CMP, third-party, or web extension~\cite{azizJohnnyStillCant2024,demirLargeScaleStudyCookie2024}.
+%
+\textbf{\colorbox{cellgreen}{Responsibilities.}} Current laws place the main compliance obligations on website owners, although third-party services and CMPs bear some responsibility due to problematic default configurations~\cite{tothDarkPatternsManipulation2022}.
+
+\opcompliancechallenges{}

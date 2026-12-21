@@ -1,14 +1,14 @@
 ARXIV_FILES = figures/ \
     tables/ \
-    short-version/ \
+    long-version/ \
     appendix/ \
     acknowledgment.tex \
-    custom-style.bst \
     usenix.sty \
+    00-abstract.tex \
     imports.tex \
+    open-problems.tex \
     main-arxiv.bbl \
     main-arxiv.tex \
-    refs.bib
 
 all: main-arxiv.pdf main-usenix.pdf main-long-version.pdf arxiv-submit-files.tar.gz
 

@@ -1,0 +1,81 @@
+\section{Methodology}
+\label{sec:methodology}
+\label{sec:lit-review}
+\label{sec:systematization}
+
+
+\para{Literature Review.}
+%
+To systematize the evolution of web tracking, we perform a literature search (see~\autoref{fig:methodology}).
+%
+Consistent with prior SoKs~\cite{birrellSoKTechnicalImplementation2024,stafeevSoKStateKrawlers2024}, we identify all relevant papers published at any of the following seven venues where foundational web tracking research is traditionally concentrated---IEEE S\&P, USENIX Security, ACM CCS, NDSS, ACM IMC, PETS, and WWW---since their creation (i.e., from 1980 to 2026\footnote{Only papers available on DBLP (\url{https://dblp.org/db/conf}) by June 1st, 2026 were included. Papers were queried using conference-specific paths, e.g., for PETS, we use `conf/pet' (2000-2014) \& `journals/popets' (2015+).}).
+%
+Expanding to more venues may add peripheral works, making rigorous systematization, involving manual annotation, challenging.
+%
+We obtain a total of 19438 papers that we filter using keywords (see~\refappendix{sec:keywords}) on the title, abstract, or PDF of these publications.
+%
+These keywords were refined over multiple iterations by discussion among two expert authors.
+%
+The resulting list of 768 candidate papers is manually reviewed to further exclude  publications unrelated to web tracking techniques, mitigations, or regulatory compliance (e.g., IoT tracking, advertising use cases).
+
+
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/methodology.pdf}
+    \caption{Literature search overview (10 papers multi-coded).}
+    \label{fig:methodology}
+\end{figure}
+
+
+\para{Systematization.}
+%
+Our literature review yields a final set of 255 research papers across the following dimensions: 58 tracking techniques and 108 measurements, 65 defenses, and 34 regulatory compliance papers (see~\refappendix{sec:thematic-analysis} for details).
+%
+We systematize the evolution of web tracking along these dimensions by following Clarke and Braun’s thematic analysis~\cite{clarke2013successful}.
+%
+First, one researcher with expertise in web tracking, reviewed each included paper in detail to evaluate it based on our previously agreed upon systematization criteria listed in the left column of~\autoref{tab:systematization-criteria}.
+%
+For each criteria, the expert assigned one or more relevant categories.
+%
+Next, the evaluator convened with a second expert to deliberate assigned categories, resolve any ambiguities, and reach a final consensus on the inductively constructed taxonomy shown in the right column of~\autoref{tab:systematization-criteria}.
+%
+As categories arise from researcher interpretation rather than fixed labels, the Clarke and Braun’s approach explicitly warns against using inter-rater agreement~\cite{clarke2013successful}.
+
+
+%%
+Similarly, to systematize open problems, we identify gaps from a paper's limitations, discussion and conclusion as well as open directions highlighted in its future work section, if they are still relevant based on the current state of web tracking. 
+%
+One expert uses their domain expertise to retain major gaps and open themes and group papers that highlight similar gaps and themes. 
+%
+Next, the two experts analyze these grouped gaps and themes to identify open problems based on the following criteria: 
+%
+(1) \textit{Directly Identified} [D]: if at least one paper directly states the central idea of the open problem;
+%
+(2) \textit{Synthesized} [S]: No single paper states the central idea of the open problem completely, but one or more papers together motivate or support the problem; and
+%
+(3) \textit{Identified by our Expertise} [E]: based on our domain expertise, we include open problems that the described systematization did not produce, but are important.
+%
+We narrowly formulate each problem as a question by stating the residual gaps from prior research to motivate open and future directions for the community.
+%
+
+%%
+Based on this taxonomy and our domain expertise, we structure the rest of this SoK to systematize evolution of tracking techniques, defenses, and regulatory compliance, while identifying open problems.
+%
+Our thematic organization is available as part of our~\refopenscience{sec:open-science} artifact.
+
+\input{tables/systematization-criteria}
+
+\para{Approach Limitations.}
+We acknowledge the following limitations in our approach that are inherent from any SoK effort.
+%
+\textbf{\textit{Selection Bias.}} We scope our SoK to the seven aforementioned venues where web tracking research has been commonly published, and so, we may have missed other relevant publications.
+%
+\textbf{\textit{Coding Bias.}} As with any qualitative analysis, our systematization is subject to a degree of subjectivity in how papers are evaluated against the criteria in~\autoref{tab:systematization-criteria}.
+We mitigate this following Clarke and Braun's thematic analysis approach~\cite{clarke2013successful} coupled with our domain expertise.
+%
+While this reduces inconsistencies, it is still possible that other researchers may arrive at slightly varying interpretations of the taxonomy.
+%
+\textbf{\textit{Focus on EU and US Regulations.}} We scope our approach to the EU and US contexts because they are the closest to our expertise and their regulations have often been precursors to others around the globe\footnote{See \url{https://cnil.fr/en/data-protection-around-the-world}} (LGPD in Brazil, DPDPA in India, Data Protection Act in the U.K., etc.).
+For a broader exploration of privacy regulations elsewhere and their nuances, we refer readers to the following SoK from Birrell et al. ~\cite{birrellSoKTechnicalImplementation2024}.
+%
+\textbf{\textit{Scope coverage.}} We consider adjacent topics such as advertising out-of-scope. Also, we focus on systematizing high-level advances across literature rather than detailing findings from individual papers. Due to space constraints, hybrid tracking techniques and their defenses are deferred to \refappendix{sec:hybrid-tracking}.

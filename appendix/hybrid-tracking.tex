@@ -1,29 +1,28 @@
 %%
-\section{Mixed Tracking}
-\label{sec:mixed-tracking}
+\section{Hybrid Tracking}
+\label{sec:hybrid-tracking}
 
 
-\subsection{Mixed Tracking Techniques}
-\label{sec:mixed-techniques}
+\subsection{Hybrid Tracking Techniques}
+\label{sec:hybrid-techniques}
 
-%%
-Prior stateful and stateless approaches can also be combined to track users across contexts---bridging identity across login boundaries, devices, browsers, and native apps. 
-% We refer to these techniques as mixed tracking.
+%
+Beyond stateful and stateless approaches, we define \emph{hybrid tracking} broadly to encompass techniques that do not fit cleanly under either stateful or stateless tracking, as well as those that combine elements of both. Such techniques may track users within a single context or across contexts---for example, bridging identity across login boundaries, devices, browsers, and native apps.
+%
 
 \subsubsection{JavaScript-based Tracking}
-\label{sec:mixed-techniques-js-tracking}
+\label{sec:hybrid-techniques-js-tracking}
 
 %%
-% JavaScript is the unifying substrate of both stateful and stateless web tracking. 
 %
 JavaScript can be used to read and write browser cookies and storage for persistence by stateful techniques while also be used to probe browser APIs to construct a fingerprint by stateless techniques.
 %
-Although JS-based approaches don't constitute a different tracking technique, it is included here as a canonical example of mixed tracking in practice.
+Although JS-based approaches don't constitute a different tracking technique, it is included here as a canonical example of hybrid tracking in practice.
 
 
 %%
 \subsubsection{Authentication-based Tracking}
-\label{sec:mixed-techniques-auth-tracking}
+\label{sec:hybrid-techniques-auth-tracking}
 
 %%
 Authentication creates a deterministic, cross-context identifier (an account or email address) far more durable than any cookie or fingerprint.
@@ -37,7 +36,7 @@ As email addresses survive cookie clears and device changes, first parties incre
 
 %%
 \subsubsection{Cross-device Tracking}
-\label{sec:mixed-techniques-cross-device}
+\label{sec:hybrid-techniques-cross-device}
 
 %%
 When deterministic identifiers are unavailable (e.g., logged out state), trackers fall back to probabilistic signals to link activity across devices---shared IP addresses, browsing patterns~\cite{caoCrossBrowserFingerprintingOS2017}, and behavioral features such as typing dynamics~\cite{yuanCrossdeviceTrackingIdentification2018}.
@@ -46,16 +45,11 @@ These signals are combined into proprietary \textit{cross-device graphs}, a prac
 %
 Because probabilistic identifiers are inherently noisy (e.g., ISPs dynamically rotate and share public IP addresses across households), trackers apply heuristics such as ignoring commercial, private, and proxied IP ranges or setting temporal thresholds to filter false matches.
 
-%%
-\begin{opbox}
-Given the lack of ground truth and diversity of proprietary linking algorithms forming cross-device identity graphs, how can cross-device tracking be reliably measured and systematically attributed to uncover specific signals used by different trackers?
-\end{opbox}
-
-
+\opcrossdevicetracking{}
 
 %%
 \subsubsection{Other Cross-Context Tracking}
-\label{sec:mixed-techniques-cross-context}
+\label{sec:hybrid-techniques-cross-context}
 
 %%
 Trackers also bridge contexts within the same device.
@@ -69,21 +63,14 @@ Recently, some native apps and in-browser scripts have been found to silently li
 %
 These vectors share a common root cause---OS- and browser-level integration points enabling legitimate app-to-web handoffs that are invisible to in-browser tracking defenses.
 
-%%
-\begin{opbox}
-Cross-context tracking exploits integration boundaries between browsers, between apps and the web, and between user profiles that no single platform controls end to end. What architectural principles can unify isolation across these boundaries without fragmenting the seamless cross-context experiences users and developers expect?
-\end{opbox}
-
-
-
-
-
-\subsection{Defenses Against Mixed Tracking}
-\label{sec:mixed-defenses}
+\opcrosscontexttracking{}
+    
+\subsection{Defenses Against Hybrid Tracking}
+\label{sec:hybrid-defenses}
 
 
 \subsubsection{Industry-based Defenses}
-\label{sec:mixed-defenses-industry}
+\label{sec:hybrid-defenses-industry}
 
 
 \para{Against Cross-device and Cross-context Tracking.}
@@ -96,14 +83,11 @@ On mobile, Apple's ATT framework has required explicit opt-in before an app can 
 %
 However, WebViews and in-app browsers share few of the standalone browser's tracking defenses---no extension support, no storage partitioning, no filter-list blocking---leaving users exposed in these embedded contexts.
 
-\begin{opbox}
-In cases such as WebViews and in-app browsers, can browser-level tracking protections be extended to embedded rendering engines, or does defense in these contexts require OS-level enforcement that applies regardless of which engine serves the page?
-\end{opbox}
-
-
+\opcustomtabsmobiletracking{}
+    
 %%
 \subsubsection{Research-based Defenses}
-\label{sec:mixed-defenses-research}
+\label{sec:hybrid-defenses-research}
 
 
 
@@ -113,7 +97,6 @@ In cases such as WebViews and in-app browsers, can browser-level tracking protec
 Because cross-device and authentication-based tracking often runs through a shared identity provider, several proposals harden that layer directly.
 %
 SPRESSO inserts a forwarder between the relying party and the identity provider so the provider cannot learn which site a user logs into~\cite{fettSPRESSOSecurePrivacyRespecting2015}, encrypted access logging lets a service audit device access without retaining a persistent identifier~\cite{ortegaperezEncryptedAccessLogging2025}, and identity-system reform proposals re-architect national- and platform-level infrastructure to decouple shared identity from cross-service activity correlation~\cite{brandaoMendingTwoNationScale2015}.
-% so that the same identity across services does not let those services correlate a user's activity~\cite{brandaoMendingTwoNationScale2015}.
 
 
 %%
@@ -128,7 +111,7 @@ Few of these designs have been adopted by browser vendors, largely due to comput
 
 %%
 \subsubsection{Community-based Defenses}
-\label{sec:mixed-defenses-community}
+\label{sec:hybrid-defenses-community}
 
 
 \para{Universal Opt-out Signals.}
@@ -158,9 +141,10 @@ Additional recognition of universal opt outs by states like Connecticut, Montana
 %
 DuckDuckGo, Brave, and Firefox send GPC by default; Chrome added support only in 2026~\cite{googleGlobalPrivacyControl2025}.
 %
+Note that even though websites may offer other implementations to their users such as opt-out links, these regulations still ask website publishers to equally respect GPC.
+%
+GPC can also be used to generalize an opt out choice from one site towards a set of others where laws do not allow GPC to be turned on by default~\cite{zimmeckGeneralizableActivePrivacy2024}.
+%
 As GPC is not tied to any single storage or fingerprinting mechanism, it acts as a cross-cutting signal that covers every technique discussed in this SoK, given a site honors it.
 
-\begin{opbox}
-The applicability of GPC in the EU within ePD and GDPR context is an open discussion~\cite{berjonGPCGDPR2021,bielovaEffectDesignPatterns2024
-}. Will EU regulators incorporate GPC as an opt-out signal? 
-\end{opbox}
+\opgpcapplicabilityeu{}

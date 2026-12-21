@@ -1,0 +1,89 @@
+\section{Background \& Prior Work}
+\vspace{-1mm}
+
+\para{Browser's Security Model: Context-Origin Boundaries.}
+%
+The browser's context model denotes that every document runs in a container that maintains its state (e.g., DOM, variables, scripts) separate from others, while the origin model associates the document with an origin determining the code’s privileges.
+%
+Thus, the browser uses both the origin and context to enforce policies---it isolates contexts from each other, and when an interaction is attempted, it checks the origins involved.
+%
+Under the \textit{Same-Origin Policy (SOP)}, two contexts can interact freely only if they share the same origin.
+
+\para{Entities (\autoref{fig:threat-model}).}
+%
+The \textbf{\textit{user}} is an individual accessing websites on the internet through their browser (also known as user agent), seeking to keep their online behavior private.
+%
+The \textbf{\textit{browser}} mediates all interactions between the user and the web content, enforcing context-origin policies.
+%
+The \textbf{\textit{first-party website}} is the webpage that the user directly browses for content.
+%
+It often includes resources from \textbf{\textit{third-parties}}, i.e., hosted on a different domain than the first-party website.
+
+
+\begin{figure}[!ht]
+    \centering
+    \vspace{-1mm}
+    \includegraphics[width=0.98\linewidth]{figures/threat-model.pdf}
+    \vspace{-2mm}
+    \caption{Conceptual overview of our threat model where \texttt{news.com} and \texttt{sports.com} are the first-party websites visited by the user from their personal device(s) and \texttt{tracker1.com} and \texttt{tracker2.com}  embedded third-parties.}
+    \label{fig:threat-model}
+    \vspace{-3mm}
+\end{figure}
+
+
+%%
+\para{Adversary Goals.}
+%
+A tracker is any party whose goal is to collect user’s data in order to profile or identify the user’s behavior across one site (\textit{same-site tracking}), several sites (\textit{cross-site tracking}), across contexts (\textit{cross-context tracking}) on a given device or across devices.
+%
+Besides, a secondary goal may be to avoid detection and anti-tracking measures.
+
+\input{tables/prior-work}
+
+%%
+\para{Adversary Capabilities.}
+%
+\textbf{\textit{Inclusion} \symInclusion.}
+%
+A first-party tracker is assumed to directly monitor user activities within the top-level browsing context.
+%
+A third-party tracker could be embedded as an inline resource (e.g., image/script tag) within the mainframe by the first-party assuming trust delegation, an iframe with a separate context under its origin, or as a resource within a third-party iframe.
+%
+\textbf{\textit{Execution} \symExecution.}
+%
+A tracker aims to collect user data through available browser features within the context where it is embedded. 
+%
+A script's execution privileges are tied to its context’s origin---implying that it always ``acts as'' whatever origin its document has.
+%
+By including external scripts, the webpage implicitly declares that it trusts that code with its own origin’s privileges. %~\cite{TrackingPreventionWebKit2020}.
+%
+\textbf{\textit{Storage} \symStorage.}
+%
+Trackers may also read, write, or modify data in the user's browser storages, which are partitioned by origin, as well as the cookie jar, which is scoped by domain (and path) rather than the full origin.
+%
+Stored data can be accessed by the tracker in subsequent visits to either the same site or a different site.
+%
+Scripts from one origin cannot read or write to another origin’s storage.
+%
+Because cookies are not origin-partitioned, third-party scripts included in the main execution context can read and write first-party cookies.
+%
+\textbf{\textit{Sharing} \symSharing.}
+%
+To share collected data with its own servers or a partner's, trackers can initiate network requests including the user data in one of four ways: (1)~as a URL query parameter, (2)~request payload, (3)~request header, or (4)~through HTTP cookies.
+%
+\textbf{\textit{Observation} \symObservation.}
+%
+A tracker present outside the browser can also passively observe and analyze network traffic from the user's browser or device.
+%%
+
+
+\para{Related Systematization Work.}
+%
+Over the years, the web tracking community has produced a considerable amount of findings.
+%
+Unfortunately, these have largely remained scattered across disjoint works making it difficult to draw connections between related techniques, assess the state of the field, and identify future research directions.
+%
+Our SoK addresses these by providing the most recent, systematic, and unified view of the evolution of all known tracking techniques and their research-, industry-, and community-based defense mechanisms in parallel to major EU and US regulatory and compliance changes.
+%
+Prior survey and SoK papers in the space (see comparison overview in~\autoref{tab:prior-work}) have only partially covered such aspects; being too high-level~\cite{ermakova2018web,bujlowSurveyWebTracking2017}, too narrowly-focused on specific tracking mechanisms~\cite{laperdrix2020browser,rokickiSoKSearchLost2021}, research measurement methodologies~\cite{stafeevSoKStateKrawlers2024,riederSoKDecadesWeb2026}, or regulations exclusively~\cite{birrellSoKTechnicalImplementation2024}, or too old and outdated by newer techniques, defenses, and policies that appeared in recent years~\cite{mayerThirdPartyWebTracking2012,sanchez-rolaWebWatchingYou2017}.
+%

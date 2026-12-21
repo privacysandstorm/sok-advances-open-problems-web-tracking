@@ -1,0 +1,310 @@
+%Tracking configurations of a pixel or a tag
+\newcommand{\optrackingpixeltagconfigs}{
+\gapopbox[S]
+{
+    Prior research has largely focused on measuring the prevalence of a deployed pixel or a tag~\cite{englehardtOnlineTracking1millionsite2016, lernerInternetJonesRaiders2016, bekosHitchhikersGuideFacebook2023}. However, what they actually track depends on how they are configured by each site and measurements have only studied Meta's tracking configurations~\cite{bekosPIIxelLeaksPassive2025, kiesermanTrackerInstallationsAre2025, ghaniPixelConfigLongitudinalMeasurement2026}.
+    }
+    {
+    Can a method generalizable across websites infer what data each deployed pixel or tag is configured to collect and share?
+    }
+}
+
+%Generalizable server-side tracking detection
+\newcommand{\opsstdetection}{
+\gapopbox[D]
+    {
+    SST has been primarily studied for (1) Google-based deployments~\cite{jazlanSSTGuardDetectingCharacterizing2026}, (2) Meta's Conversions API, whose tracking has been measured only on researchers' own sites~\cite{elfraihiClientsideServersideTracking2024}, (3) a few sites whose earlier client-side trackers reappeared CNAMEd behind first-party subdomains~\cite{fouadDevilDetailsDetection2024}. Today, major platforms such as LinkedIn, Netflix, OpenAI, Reddit, Snapchat, and TikTok, all offer their own server-side Conversions API, requiring systematic understanding of this emerging opaqueness crucial.
+    }
+    {
+    Can a vendor-agnostic approach characterize and detect SST endpoints on sites in the wild?
+    }
+}
+
+%Evolution of navigational tracking with server-side tracking
+\newcommand{\opnavigationaltrackingsst}{
+\gapopbox[S]
+    {
+    As browsers restrict third-party cookies, trackers instead pass identifiers through link decorations and redirects, which filter lists largely fail to block~\cite{randallMeasuringUIDSmuggling2022}. Defenses that strip known parameters~\cite{koopInDepthEvaluationRedirect2020}, classify them offline~\cite{munirPURLSafeEffective2024}, or isolate browser state\cite{panNotKnowWhat2015}, either misses new identifiers or cannot stop server-side sharing~\cite{iordanouTracingCrossBorder2018}. With SST, these identifiers now reach trackers through first-party servers bypassing client-side tools~\cite{elfraihiClientsideServersideTracking2024,fouadDevilDetailsDetection2024}. Prior work has attempted to infer such sharing for ad exchanges using retargeted ads and header bidding data~\cite{bashirTracingInformationFlows2016,cookInferringTrackerAdvertiserRelationships2020}.
+    }
+    {
+    Can we trace or infer which vendors receive user data from a website's server-side? How will navigational tracking evolve with SST, and can browsers neutralize identifiers before they reach a site's server?
+    }
+}
+
+%Detecting intent of fingerprinting
+\newcommand{\opfpintent}{
+\gapopbox[D]
+    {
+    Detectors separate fingerprinting scripts from functional ones, but the intent behind a set of device and browser attributes is hard to determine~\cite{iqbalFingerprintingFingerprintersLearning2021} (see~\autoref{sec:need-for-fingerprinting}), and client-side measurements cannot ascertain how servers use the collected attributes~\cite{boussahaFPtracerFinegrainedBrowser2024}. The purpose of fingerprinting is therefore assigned (1) from the vendor's stated business, although detecting a fingerprinter does not reveal its purpose~\cite{acarFPDetectiveDustingWeb2013}; (2) by human judgment, since no fingerprinting technique is uniquely used by trackers or by security services and even the same canvas image serves both, so prior work calls for code analysis that separates them, or for allowlists of approved script and domain pairs~\cite{rizzoUnveilingWebFingerprinting2021,reitingerMLCBMachineLearning2021}; or (3) from page context such as login pages, which deployed defenses ignore when they block fingerprinting~\cite{senolDoubleEdgedSword2024}. Recent work has only begun differentiating intent by using ad changes as a heuristic~\cite{liuFirstEarlyEvidence2025}. 
+    }
+    {
+    Can fingerprinting scripts be labeled by their purpose automatically and at scale, so that defenses block tracking uses while leaving functional use cases, such as login protection and bot detection unblocked? How should such a label treat a fraud-prevention script that also sends fingerprints to an analytics company?
+    }
+}
+
+%Privacy budget design against hardware fingerprinting
+\newcommand{\opprivacybudgethardwarefp}{
+\gapopbox[D]
+    {
+    Small manufacturing variations make motion-sensor readings and GPU rendering differ slightly on every physical device, letting websites tell apart devices of the same model~\cite{dasTrackingMobileWeb2016,laorDRAWNAPARTDevice2022}. Proposed defenses treat each sensor or GPU API separately, by adding noise to or quantizing sensor readings~\cite{dasTrackingMobileWeb2016,dasEveryMoveYou2018} or by making GPU rendering uniform~\cite{wuRenderedPrivateMaking2019,caoCrossBrowserFingerprintingOS2017}. These reduce but do not remove device-specific differences, and GPU timing differences cannot be blocked at all~\cite{laorDRAWNAPARTDevice2022}. A privacy budget could cap how much identifying information a site may collect, but setting it requires knowing how identifying each API is, which crawling cannot reveal because it shows only which APIs scripts call, not how their values vary across real devices~\cite{suAutomaticDiscoveryEmerging2023}.
+    }
+    {
+    Can an abstraction layer, or a hardware and driver design, bound how much identifying information a sensor or GPU API still leaks after such a fix, even against attackers who collect many samples, so that a privacy budget can account for it?  
+    }
+}
+
+%Impact of behavioral fingerprint of agents on user tracking
+\newcommand{\opbehavioralfp}{
+\gapopbox[E]
+    {
+    Behavioral fingerprints built from the sites a user visits can quickly re-identify users even after their identifiers change~\cite{crichtonRethinkingFingerprintingAssessment2025}. As AI agents browsing on behalf of users contribute to behavior and interactions that the users did not choose, with their own timing and interaction patterns, these visits become mixed with the user's own browsing history and tracking identifiers whenever the agent runs in the user's own browser profile.
+    }
+    {
+    Can websites and trackers tell an agent's visits apart from the user's? When they cannot, are the agent's visits attributed to the user's profile, making behavioral fingerprints more or less linkable across sessions?
+    }
+}
+
+%Mitigating extension fingerprinting
+\newcommand{\opextensionfp}{
+\gapopbox[D]
+    {
+    Websites detect extensions through bundled resources~\cite{karamiCarnusExploringPrivacy2020} and page modifications, including DOM changes~\cite{starovXHOUNDQuantifyingFingerprintability2017}, short-lived~\cite{solomosEscapingConfinesTime2022} and user-triggered ones~\cite{solomosDangersHumanTouch2022}, and style and layout changes~\cite{laperdrixFingerprintingStyleDetecting2021,chehade2025double}. Each defense covers only a few of these channels, often leaving timing out of scope, with native browser separation of page and extension views as the proposed fix~\cite{trickelEveryoneDifferentClientside2019,karamiUnleashSimulacrumShifting2022,zhuMeasuringDisruptingAntiAdblockers2018}.
+    }
+    {
+    Can a browser-level design give pages a view of the DOM, styles, and layout that excludes extension changes? Which channels, such as timing or user-triggered changes, would remain open to an attacker?
+    }
+}
+
+%Mitigating side-channel fingerprinting
+\newcommand{\opsidechannelfp}{
+\gapopbox[D]
+    {
+    Tracking side channels in shipped browser features, such as caches~\cite{solomosTalesFaviconsCaches2021}, shared resource pools~\cite{snyderPoolPartyExploitingBrowser2023}, process isolation~\cite{jinTimingBasedBrowsingPrivacy2022}, and ad auctions~\cite{calderonioFledgingWillContinue2024}, have been found by researchers only after the feature release. Prior work calls for privacy review before new APIs are enabled, but automated testers cover only fixed classes of mechanisms or known leaks and require manual effort for each new feature~\cite{acarWebNeverForgets2014,laorDRAWNAPARTDevice2022,aliNavigatingMurkyWaters2023,knittelXSinatorcomFormalModel2021,rautenstrauchLeakyWebAutomated2023,frankenWhoLeftOpen2018,xuUCognitoPrivateBrowsing2015}.
+    }
+    {
+    Can site partitioning of resources such as storage, cache, and shared pools be written as invariants and checked automatically in browser test suites, so that a feature's tracking channel is flagged before it ships?
+    }
+}
+
+%Isolating page state per origin
+\newcommand{\oppagestateisolation}{
+\gapopbox[D]
+    {
+    Third-party scripts run with first party privileges and can read its cookies~\cite{chenCookieSwapParty2021}, URL~\cite{zagiReferrerPolicyImplementation2025}, and user inputs~\cite{acarNoBoundariesData2020}. Proposed restrictions like reduced capabilities~\cite{iqbalAdGraphGraphBasedApproach2020}, information flow control~\cite{jangEmpiricalStudyPrivacyviolating2010}, technically enforced constraints on third parties~\cite{karajWhoTracksMeShedding2019}, or per-script cookie isolation, remain undeployed or partial: strict cookie isolation breaks single sign-on, inlined or CNAME-cloaked scripts can't be attributed, and page data stays shared~\cite{nikkhahbahramiCookieGuardCharacterizingIsolating2025}.
+    }
+    {
+    Can browsers assign each embedded script domain access to only the page data it needs, e.g., specific cookies, form fields, or the full URL, with minimal overhead and breakage for default enable, including for single sign-on and legitimate cross-domain uses? How should they treat scripts whose origin they cannot attribute?
+    }
+}
+
+%Attributing first-party requests to third party tracker behind it
+\newcommand{\opfirstpartyrequestattribution}{
+\gapopbox[S]
+    {
+    Trackers appear first-party through CNAME cloaking~\cite{krishnamurthyPrivacyDiffusionWeb2009,dimovaCNAMEGameLargescale2021}, reverse proxies~\cite{dimovaCNAMEGameLargescale2021}, first-party subdomains fronting ad domains~\cite{linInvestigatingAdvertisersDomainchanging2022}, proxied tracking libraries~\cite{bekosHitchhikersGuideFacebook2023}, and server-side tagging~\cite{fouadDevilDetailsDetection2024}, so blockers keyed on domain names miss them. Blocking such first-party endpoints generically would also block the site's own functional requests, leaving no workable generic client-side defense~\cite{fouadDevilDetailsDetection2024}. In-browser alternatives are evaded as well: per-script cookie isolation by inlining and self-hosting~\cite{nikkhahbahramiCookieGuardCharacterizingIsolating2025}, behavioral signatures by colluding scripts~\cite{chenDetectingFilterList2021}, and library signatures by unknown code~\cite{aliUnbundleRewriteRebundleRuntimeDetection2024}.
+    }
+    {
+    Can a browser attribute first-party requests and cookies to the controlling third party with signals that survive self-hosting and proxying, within low overhead and breakage for default use?
+    }
+}
+
+%Need for more dynamic defenses
+\newcommand{\opdynamicdefenses}{
+\gapopbox[S]
+    {
+    Purpose limitation for tracking data is left for recipients to honor, and audits keep finding data usage after refusal or opt-out that client-side checks cannot fully verify~\cite{smithStudyGDPRCompliance2024,liuOptedOutTracked2024,zimmeckUsabilityEnforceabilityGlobal2023,buiOptOutsReallyOpt2022}. Enforcement inside collectors' servers assumes an honest controller~\cite{kleinGeneralDataProtection2023,hubletUserControlledPrivacyTaint2024}, and browsers can only block or allow whole scripts or functions~\cite{iqbalAdGraphGraphBasedApproach2020,amjadBlockingTrackingJavaScript2024}.
+    }
+    {
+    Can browsers bind data sent to analytics and advertising endpoints to a declared purpose, so that users or auditors can verify, without trusting the collector, that the recipient does not link it across sites?
+    }
+}
+
+%Testbed to test effectiveness of defenses together
+\newcommand{\optestbeddefenses}{
+\gapopbox[S]
+    {
+    Tracking defenses are proposed and evaluated one at a time, yet protection depends on how they combine. Conversely, uncommon privacy tools~\cite{eckersleyHowUniqueYour2010} or customized filter lists~\cite{chehade2025double} can make users more identifiable.
+    }
+    {
+    Can a reproducible testbed run the defense compositions users actually use, measure blocking, fingerprintability, and breakage together, and identify which interactions between components help or hurt protection?
+    }
+}
+
+%Perturbation of fingeprinting API output to reduce tracking surface
+\newcommand{\opperturbationfpapioutput}{
+\gapopbox[S]
+    {
+    Perturbation defenses against fingerprinting remain detectable, as repeated reads average out noise~\cite{nikiforakisPriVaricatorDeceivingFingerprinters2015,dasEveryMoveYou2018} and spoofed values contradict other attributes~\cite{vastelFpScannerPrivacyImplications2018,nikiforakisCookielessMonsterExploring2013}. Privacy budgets that would cap leakage lack per-API measures of identifying information~\cite{suAutomaticDiscoveryEmerging2023} and so far cover only active script APIs~\cite{torokOnlyPayWhat2023}.
+    }
+    {
+    Can per-site perturbed outputs be provably indistinguishable from real devices to an adversary that reads repeatedly and checks consistency across attributes and sites? Can a browser use population fingerprint data to enforce a per-site runtime limit on the joint identifying information of active and passive signals?
+    }
+}
+
+%Blocking tracking in mixed Javascripts
+\newcommand{\opblockingmixedjs}{
+\gapopbox[D]
+    {
+    Trackers mix tracking and functional code within the same script, so script-level blocking or API restriction either breaks pages or lets tracking through~\cite{ghasemisharifReadLinesDetecting2023,iqbalFingerprintingFingerprintersLearning2021}. Finer-grained defenses still leave mixed functions unseparated~\cite{amjadTrackerSiftUntanglingMixed2021,amjadBlockingJavaScriptBreaking2023} and depend on surrogates~\cite{amjadBlockingTrackingJavaScript2024} or signatures~\cite{aliUnbundleRewriteRebundleRuntimeDetection2024,chenDetectingFilterList2021,bahramiByteByteUnmasking2025} prepared offline, which miss site-specific, inline, and dynamically generated code.
+    }
+    {
+    Can tracking code be neutralized inside the browser as scripts are parsed or run, covering site-specific, inline, and eval-generated code without offline surrogates or signatures? Can statement-level separation handle the remaining mixed functions in real-time without breaking dependent features?
+    }
+}
+
+%Reducing fingerprinting surface of JavaScript, HTML, and CSS features
+\newcommand{\opreducingfpsurface}{
+\gapopbox[D]
+    {
+    Retrofitted fingerprinting defenses that randomize or normalize outputs can be detected~\cite{vastelFpScannerPrivacyImplications2018}, carry costs~\cite{chaliseYourSpeakerMy2022}, or fail when a single feature is missed~\cite{caoCrossBrowserFingerprintingOS2017}, and scriptless HTML and CSS probes bypass defenses that act on JavaScript~\cite{linFashionFauxPas2023,chehade2025double}. Reducing fingerprintable differences by design~\cite{acarWebNeverForgets2014} has so far been only proposed or prototyped for individual features, such as JavaScript behavior~\cite{nikiforakisCookielessMonsterExploring2013,eckersleyHowUniqueYour2010,vastelFPSTALKERTrackingBrowser2018}, fonts~\cite{laperdrixBeautyBeastDiverting2016,liWhoTouchedMy2020}, or WebGL rendering~\cite{wuRenderedPrivateMaking2019}, with little evaluation of how much uniqueness each removes and no coverage of HTML and CSS.
+    }
+    {
+    Which uniform defaults across JS, HTML, and CSS features would remove the most fingerprinting surface, and how can browsers and standards adopt them without functionality breakage of these features?
+}
+}
+
+%Auto-breakage attribution and narrowing of filter rules
+\newcommand{\opautobreakage}{
+\gapopbox[D]
+    {
+    Automated breakage detection still relies on proxies, such as page behavior without interaction~\cite{smithBlockedBrokenAutomatically2022}, single-element interaction~\cite{hajjchehadeSINBADSaliencyinformedDetection2024}, or immediately visible failures in logged-out visits~\cite{shuangDuumviriDetectingTrackers2025}, while login breakage is checked by hand on a few sites~\cite{randallMeasuringUIDSmuggling2022,karamiUnleashSimulacrumShifting2022}.
+    }
+    {
+    Can logged-in, multi-step user tasks such as signing in, checking out, or submitting a form become automated pass or fail tests on live sites at scale? Can a failed test be automatically traced to the responsible filter rule or protection, and that rule narrowed without losing its tracking protection?
+    }
+}
+
+%Risks in updating regulations
+\newcommand{\opriskregulationupdate}{
+\gapopbox[E]
+    {
+    CCPA practice shows how implementation and amendments can narrow protections
+    % , through geofenced and hard-to-read opt-out links and a higher applicability threshold under the CPRA
+    ~\cite{vannortwickSettingBarLow2022,charatanTwoStepsForward2024}, while sites' handling of GPC remains largely unverifiable~\cite{zimmeckUsabilityEnforceabilityGlobal2023}. The EU Digital Omnibus proposes to add single-click consent refusal and machine-readable refusal signals.
+    }
+    {
+    Will the final Omnibus text narrow the scope or visibility of refusals on EU sites, as the CPRA's amendments narrowed opt-outs? Can a pre-adoption crawl baseline measure this across its application dates?
+    }
+}
+
+%Other types of compliance understudied
+\newcommand{\opothercomplianceunderstudied}{
+\gapopbox[S]
+    {
+    While the existing focus is on privacy policy and consent, other types of compliance are understudied, e.g., cross-border (EU-US) data transfers~\cite{iordanouTracingCrossBorder2018,singhWhereWorldAre2025}, revoking prior opt-in~\cite{mehrnezhadHowCanWould2022}, fingerprinting post opt-out~\cite{buiOptOutsReallyOpt2022,liuOptedOutTracked2024,liuFirstEarlyEvidence2025}, data minimization~\cite{cuiUnderstandingPrivacyNorms2025}, consent propagation~\cite{zimmeckUsabilityEnforceabilityGlobal2023}, CCPA access and deletion requests at scale~\cite{vannortwickSettingBarLow2022}, etc.
+    }
+    {
+    Can a crawler decide per flow whether a US transfer is lawful based on the data sent and its legal basis? Can withdrawal and opt-out audits test that trackers also stop fingerprinting and server-side sharing?
+    }
+}
+
+%Audits, compliance, and enforcement challenges
+\newcommand{\opcompliancechallenges}{
+\gapopbox[D]
+    {
+    Violations audits rarely identify the responsible actor, as liability for exfiltration and joint controller duties remain unclear~\cite{papadogiannakisUserTrackingPostcookie2021,smithStudyGDPRCompliance2024,liuOptedOutTracked2024,tothDarkPatternsManipulation2022,sanchez-rolaJourneyCenterCookie2021,utzUninformedConsentStudying2019,zimmeckUsabilityEnforceabilityGlobal2023} or are hidden by SST flows~\cite{acarNoBoundariesData2020,rasaiiIntractableCookieCrumbs2025,fouadDevilDetailsDetection2024}.
+    % Measurements can also be limited and not distinguish a site ignoring a choice from a tool failing~\cite{buiOptOutsReallyOpt2022,demirLargeScaleStudyCookie2024,elfraihiClientsideServersideTracking2024} or not audit fingerprinting post opt-out~\cite{liuFirstEarlyEvidence2025}.
+    }
+    {
+    Can regulators and researchers jointly define which browser-observable evidence, e.g., who wrote the consent string or added a tracker, shows who caused a violation, and how responsibility should then be shared? Can browsers verify whether each recipient acted on a sent opt-out signal? What must be declared for this test to work with an error rate low enough for enforcement?
+    }
+}
+
+%Privacy-preserving designs
+\newcommand{\opprivacypreservingdesigns}{
+\gapopbox[S]
+  {
+  Prior on-device or private ad primitives were built by a single actor and later shown to be prone to information leakage~\cite{berkePrivacyLimitationsInterestbased2022,jhaRobustnessTopicsAPI2023,beuginInterestdisclosingMechanismsAdvertising2024,calderonioFledgingWillContinue2024,zhongIbexPrivacypreservingAd2022}. To audit and develop better designs, a common threat model or privacy goal must be agreed by more than one browser engines.
+  }
+  {
+  What threat model and privacy definition for on-device ad selection, covering the interest signal and the auction outcome, could major browsers accept, so that advertisers build against one primitive?
+  }
+}
+
+%Countering user tracking risks from AI-enabled browsing and using LLMs
+\newcommand{\opaitrackingsurface}{
+\gapopbox[S]
+    {
+    Prior research has shown that AI-powered browser assistants pose user tracking risks~\cite{vekaria2025big} and that LLMs make it practical to infer sensitive attributes~\cite{chenWhenAdsBecome2026}. Additionally, LLMs have so far supported tracker detection only offline, by labeling or classifying traffic~\cite{xiongTGNNEnhancingPixel2026,riederRequestHarnessingHTTP2025}.
+    }
+    {
+    Can in-browser protections mitigate the tracking risks that AI assistants and agentic browsing pose? Can in-browser LLM-based defense detect and counter user tracking in real time?
+    }
+}
+
+%Cross-device tracking
+\newcommand{\opcrossdevicetracking}{
+\gapopbox[D]
+    {
+    Cross-device linking happens server-side, so crawls can only show which linkable data, such as IP addresses, logins, and hashed emails, reaches third parties, not whether it is used for linking~\cite{brookmanCrossDeviceTrackingMeasurement2017}. Experiments that have observed linking have had no public ground truth on industry matching and were not extended across trackers~\cite{zimmeckPrivacyAnalysisCrossdevice2017}. As privacy protections limit traditional linking, identity resolution services increasingly link and propagate users' identities across contexts.
+    }
+    {
+    Can controlled experiments that vary one signal at a time across researcher-controlled devices attribute each observed device link to a specific tracker or identity resolution service and to the signal it used? Can such attribution then guide the design of cross-device tracking protections?
+    }
+}
+
+%Cross-context tracking from state across private modes and browser profiles
+\newcommand{\opcrosscontexttracking}{
+\gapopbox[S]
+    {
+    Users rely on private browsing modes and separate browser profiles to keep their browsing contexts apart, yet state that browsers share across them, such as favicon caches~\cite{solomosTalesFaviconsCaches2021} and web permission settings~\cite{nomoto2023browser}, has let trackers link private and normal browsing. These leaks were found one mechanism at a time, and each fix covers only the state it targets.   
+    }
+    {
+    Can browsers systematically identify every piece of state shared across profiles and private modes, and verify that none of it is observable from another context? Which shared state do users and browser features actually need, and how can it be kept without enabling cross-context linking?    
+    }
+}
+
+%Custom Tabs in mobile tracking
+\newcommand{\opcustomtabsmobiletracking}{
+\gapopbox[S]
+    {
+    Embedded browsing such as Android Custom Tabs shares the default browser's state with apps, so tracking libraries follow users across apps despite browser partitioning, and isolating state per app breaks single sign-on~\cite{wessels2025hytrack}. Defenses outside the rendering engine, such as on-device VPN-based blockers, cannot inspect page content or pinned traffic~\cite{shubaNoMoATSAutomaticDetection2020}.
+    }
+    {
+    Which embedding APIs must the OS or browser restrict so that cookie, partitioning, and identifier protections hold against the host app and its SDKs, while keeping features such as single sign-on functional?
+    }
+}
+
+%GPC applicability in the EU
+\newcommand{\opgpcapplicabilityeu}{
+\gapopbox[D]
+    {
+    GPC defines no compliance mechanism of its own, and its status under the GDPR depends on a uniform interpretation and enforcement by EU data protection authorities~\cite{zimmeckUsabilityEnforceabilityGlobal2023,berjonGPCGDPR2021,bielovaEffectDesignPatterns2024}. Without a legal mandate, enabling GPC from the EU only partly reduces tracking before consent, echoing how DNT was ignored~\cite{rasaiiIntractableCookieCrumbs2025,utzUninformedConsentStudying2019}.
+    }
+    {
+    How do websites accessed from the EU respond to GPC, for example by stopping third-party tracking or by hiding or still showing banners? Can a crawler comparing visits with and without GPC classify that response by purpose and legal basis, as evidence for regulators?
+    }
+}
+
+%Quantifying crawl vs real user gap to improve web tracking measurements
+\newcommand{\opcrawlvsrealusermesaurements}{
+\gapopbox[D]
+    {
+    Crawl-based studies observe different tracking than real users~\cite{zeberRepresentativenessAutomatedWeb2020}, and crawler choices such as which pages are visited~\cite{englehardtOnlineTracking1millionsite2016}, browser automation and emulation~\cite{casselOmniCrawlComprehensiveMeasurement2022}, and browser configuration and vantage point~\cite{jueckstockRealisticReproducibleWebCrawl2021} shape what they observe, but how much each choice contributes to the gap remains unquantified~\cite{jueckstockRealisticReproducibleWebCrawl2021}. Real-user data exists only for narrow populations~\cite{dambraWhenSallyMet2022} or at a low resolution~\cite{karajWhoTracksMeShedding2019}, because real browsing traces are hard to collect safely~\cite{deuserBrowsingUnicityLimits2020}.
+    }
+    {
+    How much of the crawl versus real user gap does each crawling factor, such as stored state, login, interaction, subpages, vantage point, and automation, explain? How can we account for such differences to improve web tracking measurements?
+    }
+}
+
+%Tracker detectors against adaptive adversaries and auto-updates within browser
+\newcommand{\opdetectorsadaptiveadversaries}{
+\gapopbox[S]
+    {
+    Tracker detectors are rarely evaluated against adaptive adversaries~\cite{tramerAdVersarialPerceptualAd2019}, yet obfuscation~\cite{ikramSeamlessTrackingFreeWeb2017,reitingerMLCBMachineLearning2021,leeAdCPGClassifyingJavaScript2023}, behavior splitting~\cite{chenDetectingFilterList2021}, and traffic padding~\cite{leeNettrackGenericWeb2023} evade them, and their accuracy decays within months without retraining~\cite{leeAdFlushRealWorldDeployable2024}. The most robust design so far assumes that code embeddings cannot be perturbed and still needs manually checked labels to update~\cite{limAdVersaAdversariallyRobustPractical2026}.
+    }
+    {
+    Can detectors be evaluated against adaptive attackers that apply functionality-preserving rewrites to code, behavior, and traffic? Can they update themselves in the browser with little manual labeling, fast enough to stay accurate between updates?
+    }
+}
+
+%Fingerprinting risks across demographics and with other attributes
+\newcommand{\opfprisks}{
+\gapopbox[S]
+    {
+    Fingerprinting risk has been measured on samples skewed toward tech-savvy users~\cite{eckersleyHowUniqueYour2010,puglieseLongTermObservationBrowser2020} in one or two countries~\cite{gomez-boixHidingCrowdAnalysis2018,puglieseLongTermObservationBrowser2020,berkeHowUniqueWhose2025}, and demographic differences have been analyzed one attribute at a time rather than combined~\cite{berkeHowUniqueWhose2025}. Whether combining fingerprints with browsing history~\cite{crichtonRethinkingFingerprintingAssessment2025} or with interest topics from advertising APIs~\cite{jhaRobustnessTopicsAPI2023,beuginInterestdisclosingMechanismsAdvertising2024} speeds up re-identification has only been estimated in theory.
+    }
+    {
+    How identifiable and stable are fingerprints for intersectional demographic groups and for users outside the US and Germany? How quickly are the same users re-identified when their browser attributes are combined with their visited domains or interest topics?    
+    }
+}

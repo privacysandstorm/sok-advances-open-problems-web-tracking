@@ -1,0 +1,354 @@
+\vspace{2mm}
+\section{Tracking Defenses}
+\label{sec:tracking-mitigations}
+\vspace{-2mm}
+
+
+%%
+We systematize defenses against tracking techniques described in~\autoref{sec:tracking-techniques} across three dimensions in accordance with the criteria defined in~\autoref{tab:systematization-criteria}: \textit{industry-based}, \textit{research-based}, and \textit{community-based}.
+%
+Following the methodology described in \autoref{sec:methodology} and~\refappendix{sec:thematic-analysis}, 
+we first curate industry-based (see~\refextended{Table 12}) %\autoref{tab:defenses-industrial}) 
+and community-based (see~\refextended{Table 13}) %\autoref{tab:defenses-community}) 
+defenses and research literature comprising 65 papers on tracking defenses (see~\refextended{Table 9}). %\autoref{tab:defense-mechanisms}).
+%
+Each defense technique is grouped by its goal either as \colorbox{cellred}{detection and blocking} or \colorbox{cellyellow}{signal reduction and obfuscation}. 
+%
+For industry-based and community-based defenses, we identify 12 techniques against stateful tracking (see~\refextended{Table 10}) %\autoref{tab:stateful-tracking-defenses}) 
+and 11 techniques against stateless tracking (see~\refextended{Table 11}). %\autoref{tab:stateless-tracking-defenses}). 
+%
+We also systematize support of defense techniques across each browser (Edge, Firefox, Brave, Chrome, and Safari). 
+%
+For research-based defenses, we identify 8 defense techniques described in \autoref{tab:defense-goal-mechanism-taxonomy}, 
+grouped by the two defense goals. 
+%
+% \autoref{tab:defense-mechanisms} 
+\refextended{Table 9} maps each paper to these defense techniques.
+%
+% %
+\autoref{fig:evolution-defenses} depicts the evolution of tracking defenses under a single timeline from 2000 to 2026. 
+
+\begin{figure*}[!ht]
+    \centering
+    \includegraphics[width=\textwidth]{figures/evolution-tracking-defenses-regulations.pdf}
+    \vspace{-6mm}
+    \caption{Evolution of \emph{industry-}, \emph{community-}, and \emph{research-based} defenses from 2000--2026 with EU and US \textit{regulations}.}
+    \label{fig:evolution-defenses}
+    \vspace{-4mm}
+\end{figure*}
+
+
+%%
+\vspace{-2mm}
+\subsection{Defenses Against Stateful Tracking}
+\label{sec:stateful-defenses}
+
+
+%%
+\subsubsection[Industry-based Defenses (Table 10)]{Industry-based Defenses (\refextended{Table 10})}
+%(\autoref{tab:stateful-tracking-defenses})}
+\label{sec:stateful-defenses-industry}
+
+%%
+\vspace{-1mm}
+\para{Clearing State.}
+\label{sec:stateful-defenses-evercookie}
+%
+A user can clear their browser's cookies at the end of session, however, ordinary cookie clearing does not remove identifiers stored in \texttt{localStorage}, \texttt{IndexedDB}, E-Tags, or the browser cache, letting trackers respawn deleted cookies from such copies~\cite{acarFPDetectiveDustingWeb2013}---any API that persists even a single bit of state is a potential supercookie vector~\cite{aliNavigatingMurkyWaters2023}. %ayensonFlashCookiesPrivacy2011,sorensenZombiecookiesCaseStudies2013,soltaniFlashCookiesPrivacy2009,kamkarSamyKamkarEvercookie2010,klink1334485TrackingUsing2017
+%
+This motivated the cache-, network-, and storage-partitioning efforts by Firefox, Chrome, and Safari, around 2020-2021, % each shipped between 2020 and 2021, 
+isolating TLS sessions, DNS caches, connection pools, and the HTTP cache by top-level site, %~\cite{menkeStorageIsolationProject2020,privacycommunitygroupClientSideStoragePartitioning2022,mdnStatePartitioningPrivacy2024}, 
+closing off cross-site respawning even where same-site respawning may still be possible.
+%
+\newline
+%%
+\textbf{Restricting or Partitioning Third-party State.}
+%
+Initially, browser vendors attempted to restrict third-party cookies themselves, leaving exceptions for non-tracking uses such as single sign-on, before blocking or partitioning them outright. %~\cite{crouchImprovingPrivacyBreaking2018}
+%
+Safari's ITP (2017) used an on-device ML classifier to identify likely trackers and eventually blocked all third-party cookies by default in 2020 unless a site was explicitly visited as first-party or used the Storage Access API~\cite{TrackingPreventionWebKit2020}.
+%
+Firefox's ETP (2018) added Total Cookie Protection in 2021 partitioning cookies per top-level site rather than blocking them outright~\cite{ETPFirefox} %~\cite{mdnThirdpartyCookiesPrivacy2024}.
+%
+Brave has blocked all third-party cookies and storage through Shields, %since its earliest developer preview, 
+granting only ephemeral, per-session partitioned storage to third-parties~\cite{braveprivacyteamEphemeralThirdpartySite2021}.
+%
+Chrome has moved cautiously: blocking by default third-party cookies only in Incognito, introducing CHIPS as an opt-in partitioned-cookie attribute in 2023, and after delays abandoning its plan to deprecate third-party cookies altogether in 2024, leaving \texttt{SameSite} and the Storage Access API as its main developer-facing tools; Edge inherits Chromium's defaults. %~\cite{mdnStorageAccessAPI2024} ~\cite{chavezNewPathPrivacy2024}
+%
+% Trackers may not always adhere to or use these mechanisms, however, and 
+Systematic testing of cookie-blocking implementations has uncovered bypass vectors via redirects, popups, and nested iframes~\cite{frankenWhoLeftOpen2018}.
+%
+\newline
+%%
+\textbf{Restricting or Limiting First-party State.}
+%
+First-party cookies cannot be blocked without breaking site functionality, so browsers instead limit their lifetime.
+%
+Safari's ITP expires script-set first-party cookies after seven days (24 hours with link decoration) and applies CNAME and IP heuristics to unmask disguised third-party hosts~\cite{TrackingPreventionWebKit2020}; Brave applies equivalent caps and adds Forgetful Browsing to clear storage for sites the user stops visiting~\cite{bravePrivacyProtectionSecurity}; Chrome, Firefox, and Edge apply no equivalent first-party lifetime cap by default.
+
+\oppagestateisolation{}
+
+%%
+\vspace{4mm}
+As third-party cookies are restricted, websites increasingly rely on a handful of \emph{identity providers} that combine first-party data with offline data (e.g., loyalty cards, point-of-sale) to construct proprietary \emph{identity graphs}, concentrating behavioral insights and eroding users' ability to maintain separate or pseudonymous personas~\cite{munirGooglesChromeAntitrust2024} (see~\refextended{Appendix C.1.3}). %\autoref{sec:hybrid-techniques-cross-device}). TargetedAdvertisingAutorite2025
+
+
+%%
+\vspace{1mm}
+\noindent\textbf{Blocking Trackers.}
+%
+Firefox and Edge block trackers from the Disconnect list; Brave's Shields blocks via its own curated list and uses PageGraph, a page-execution graph recorder, to make decisions based on a script's runtime behavior instead of URL alone; Safari pairs its blocklist with its ML classifier.
+%
+Chrome ships no native filter-list blocking, and the Manifest V3 shift has curtailed the dynamic request-blocking APIs that extensions previously relied on.
+%
+Against CNAME-cloaked trackers, Brave resolves CNAME for every sub-resource request and checks both requested and canonical domains against its filter lists~\cite{bravePrivacyProtectionSecurity}; Safari caps cookie lifetime to seven days when it detects a differing canonical domain~\cite{TrackingPreventionWebKit2020}, extended into Advanced Tracking and Fingerprinting Protection (ATFP) in 2023; Chrome, Edge, and Firefox ship no CNAME defense.
+\vspace{1mm}
+
+\opfirstpartyrequestattribution{}
+
+%%
+\vspace{4mm}
+\noindent\textbf{Removing or Limiting Navigational Parameters.}
+%
+Browsers remove URL parameters used by trackers.
+%
+Firefox (ETP Strict), Brave, and DuckDuckGo strip known tracking query parameters from URLs, while Safari does so in Private Browsing~\cite{TrackingPreventionWebKit2020}.
+%
+All five major browsers also default to the \texttt{strict-origin-when-cross-origin} Referrer-Policy, stripping parameters from cross-origin \texttt{Referer} headers.
+
+%%
+\vspace{1mm}
+\noindent\textbf{Protecting Against Bounce Tracking.}
+%
+Bounce tracking grants a tracker temporarily unrestricted first-party storage access. 
+%
+Moreover, resemblance of authentication flows to a bounce complicates the defense. %~\cite{kellyBounceTrackingMitigations2022}.
+%
+Firefox and Chrome mitigate it by deleting storage for domains visited only in redirects without recent user interaction~\cite{snyderNavigationalTrackingMitigations2024}, while Brave combines \textit{debouncing} (skipping known bounce-tracker redirects) with \textit{unlinkable bouncing} (routing suspected bounces through temporary, unlinkable storage)~\cite{braveprivacyteamUnlinkableBouncingMore2022}.
+%
+What counts as ``legitimate'' interaction varies by browser. %to spare a domain varies by browser.
+%
+
+
+
+%%
+\vspace{2mm}
+\subsubsection{Research-based Defenses (\autoref{tab:defense-goal-mechanism-taxonomy})}
+\vspace{-2mm}
+\label{sec:stateful-defenses-research}
+
+\vspace{-4mm}
+\input{tables/defense-goal-mechanism-taxonomy}
+
+
+%%
+\textbf{Detecting and Blocking Stateful Trackers.}
+%
+Most research on tracker detection represents a webpage as a graph of its HTML structure, network requests, and JS execution, and trains a classifier to separate tracking from functional resources.
+%
+AdGraph~\cite{iqbalAdGraphGraphBasedApproach2020} pioneered this approach (inspiring Brave's PageGraph), with subsequent work refining features~\cite{sibyWebGraphCapturingAdvertising2022,yangWTAGRAPHWebTracking2022}, extending to code-property graphs and real-world deployment~\cite{leeAdCPGClassifyingJavaScript2023,leeAdFlushRealWorldDeployable2024}, and fully automating filter-rule generation~\cite{leAutoFRAutomatedFilter2023}.
+%
+Complementary classifiers extended existing lists by labeling unlisted tracker domains from request features~\cite{gugelmannAutomatedApproachComplementing2015,ikramSeamlessTrackingFreeWeb2017,reitingerMLCBMachineLearning2021}, while Khaleesi classified requests from their sequential redirect context to catch cookie syncing and bounce tracking missed by per-request classifiers~\cite{iqbalKhaleesiBreakerAdvertising2022}.
+%%
+A subsequent line of work moved from blocking third-party requests to classifying first-party cookies by purpose.
+%
+CookieGraph separated tracking cookies from functional ones via cookie-creation flow graphs~\cite{munirCookieGraphUnderstandingDetecting2023}, semantics-aware checkers used LLMs to compare a cookie's inferred purpose against its declared consent category~\cite{chenSemanticsAwareCookiePurpose2025}, PURL applied purpose inference to link-decoration parameters~\cite{munirPURLSafeEffective2024}, and TGNN extended LLM-based classification to tracking pixels via graph neural networks~\cite{xiongTGNNEnhancingPixel2026}.
+%
+On mobile, NoMoAds~\cite{shubaNoMoAdsEffectiveEfficient2018} and NoMoATS~\cite{shubaNoMoATSAutomaticDetection2020} intercepted app traffic through a local VPN and classified it from traffic features alone.
+\vspace{2mm}
+
+\opdynamicdefenses{}
+
+    
+%%
+\vspace{4mm}
+%%
+\para{Reducing or Obfuscating Signals for Stateful Trackers.}
+%
+This line of research sidesteps detection by changing what state a tracker can accumulate.
+%
+Early work proposed per-origin partitioning of visited-link styling and caches~\cite{jacksonProtectingBrowserState2006}, over a decade before any browser shipped it as a default.
+%
+Subsequent systems assigned each first-party a separate non-unique browser principal~\cite{panNotKnowWhat2015}, generalized private browsing into configurable isolation levels~\cite{xuUCognitoPrivateBrowsing2015}, systematically tested cross-site leak defenses~\cite{knittelXSinatorcomFormalModel2021}, and isolated cookies set by third-party-origin scripts with first-party privileges including CNAME-cloaked ones~\cite{nikkhahbahramiCookieGuardCharacterizingIsolating2025}.
+%
+TrackMeOrNot offered per-site tracking preferences, though this does not scale to thousands of sites~\cite{mengTrackMeOrNotEnablingFlexible2016,nisenoffDefiningBrokenUser2023}.
+%
+Server-side approaches have anonymized user profiles before they reach trackers through de-identification~\cite{zhengWebUserDeidentification2008}, formal anonymization guarantees~\cite{zhuAnonymizingUserProfiles2010}, and adversarial browsing patterns via reinforcement learning~\cite{zhangHARPOLearningSubvert2022}.
+%
+Cryptographic defenses have replaced identifiers with privacy-preserving protocols, from probabilistic cookie structures that limit cross-site linkability~\cite{morBloomCookiesWeb2015} to private ad auctions~\cite{zhongIbexPrivacypreservingAd2022} and encrypted access logging~\cite{ortegaperezEncryptedAccessLogging2025}.
+
+
+
+%%
+\vspace{-3mm}
+\subsubsection[Community-based Defenses (Table 10)]{Community-based Defenses (\refextended{Table 10})} %(\autoref{tab:stateful-tracking-defenses})}
+\label{sec:stateful-defenses-community}
+
+
+%%
+\textbf{Filter Lists.}
+%
+Community-maintained blocklists predate almost every industrial defense, with Peter Lowe's list since 1997, EasyList (2005), and EasyPrivacy (2006).
+%
+Disconnect's tracker list (2011) was later adopted as the default blocklist in Firefox, Safari, and Edge, making it closest to a shared industry standard.
+%
+Despite ubiquity, lists face structural limitations: they are maintained by small groups of volunteers, do not capture nuanced or newer techniques, accumulate stale entries
+% ---roughly 90\% of EasyList's rules are never triggered---
+and being static, trackers keep evading them. %~\cite{snyderWhoFiltersFilters2020}
+%
+\newline
+%%
+\textbf{Extensions and Tools.}
+%
+Adblock Plus, the earliest mainstream filter-list extension (2006), popularized browser-level ad blocking but drew criticism for its Acceptable Ads program, which whitelists certain ads in exchange for payment from advertisers. %~\cite{palantSemiauthoritativeSemicompleteHistory2017}.
+%
+uBlock Origin, the community's most widely deployed blocker, ships with EasyList, EasyPrivacy, and its own curated filters, and also added CNAME uncloaking on Firefox in 2019 to unmask cloaked trackers that no mainstream browser could detect natively---though Chrome's Manifest V3 transition removed it from the Chrome Web Store in 2025 by disabling the dynamic request-rule APIs it depended on. %~\cite{daoCNAMECloakingBasedTracking2021}
+%
+Other extensions occupy complementary niches: AdGuard maintains its own filter lists alongside EasyList compatibility and ships as both extension and standalone network-level application, Privacy Badger learns tracker behavior from cross-site request patterns rather than static lists, Ghostery's open-sourced engine powers the public WhoTracks.me dataset~\cite{karajWhoTracksMeShedding2019}, and NoScript blocks all JS by default unless explicitly permitted. %~\cite{noscriptNoScriptSecuritySuite} ~\cite{snyderWhoFiltersFilters2020} ~\cite{adguardrteamScriptletsWikiAboutscriptletsmd}
+%
+At the network layer, Pi-hole and NextDNS block tracking domains via DNS, and ClearURLs strips known tracking parameters before requests~\cite{munirPURLSafeEffective2024}. %are made % ~\cite{piholePiholeDocumentation} ~\cite{nextdnsNextDNS}
+%
+Some tools provide protection only when paired with others, e.g., clearing cookies still leaves users trackable by IP address unless combined with a proxy or Tor~\cite{yenHostFingerprintingTracking2012}, and some are designed to complement countermeasures~\cite{munirPURLSafeEffective2024}.
+
+\optestbeddefenses{}
+
+    
+%%
+\vspace{2mm}
+\subsection{Defenses Against Stateless Tracking}
+\label{sec:stateless-defenses}
+
+
+%%
+\subsubsection[Industry-based Defenses (Table 11)]{Industry-based Defenses (\refextended{Table 11})} %(\autoref{tab:stateless-tracking-defenses})}
+\label{sec:stateless-defenses-industry}
+
+%%
+Browser vendors treat fingerprinting as a form of covert tracking harmful to the web, and the W3C encourages specification authors to consider how a new API expands the browser's fingerprinting surface. %~\cite{nottinghamUnsanctionedWebTracking2015,dotyMitigatingBrowserFingerprinting2019}.
+%
+Yet, no browser found a way to close this surface without a utility cost, and vendors disagree on whether incremental mitigation is worth pursuing without a credible path to eliminating fingerprinting entirely. %~\cite{snyderBraveFingerprintingPrivacy2019,rescorlaTechnicalCommentsPrivacy2021}.
+%
+\newline
+%%
+\textbf{Reducing IPUA Exposure.}
+%
+Safari's iCloud Private Relay, Chrome's IP Protection (now discontinued), and Brave's Tor-routed private windows each route traffic through independent relays so that neither the destination nor the relay operator can link a request to a user's real IP address. %~\cite{braveWhatPrivateWindowTor,perryDesignImplementationTor2013}. % ~\cite{appleICloudPrivateRelay2021}~\cite{googleIPProtectionPrivacy2024}
+%
+On the User-Agent side, vendors have frozen the minor version out of the string and shipped User-Agent reduction across Chrome, Edge, and Firefox. %~\cite{weissIntentDeprecateFreeze2020}.
+%
+MAC address randomization, now standard on mobile, closes off a comparable network-layer identifier. %~\cite{aospMACRandomizationBehavior}.
+%
+\newline
+%%
+\textbf{Normalizing and Randomizing API Outputs.}
+%
+The most direct defense is to make browser-exposed information less identifying.
+%
+Normalization approaches include Firefox's resist-fingerprinting mode (screen, hardware, and timing values), Safari's ATFP (fonts, plugins, and User-Agent in Private Browsing), and outright API removal where fingerprintability is disproportionate (e.g., Battery Status API) or declining to implement new ones (e.g., Network Information API in WebKit and Firefox)~\cite{TrackingPreventionWebKit2020}.
+%
+Where normalization would break legitimate site functionality, browsers instead add randomized, site-specific noise so a device's fingerprint changes across page loads---Brave introduced this as ``farbling'' in 2020~\cite{braveprivacyteamFingerprintingDefenses202020}, with Firefox and Safari's ATFP~\cite{wilanderPrivateBrowsing202024} later adopting it for Canvas, WebGL, and \texttt{AudioBuffer} outputs.
+%
+All five browsers additionally reduce high-resolution timer precision, closing off APIs that side-channel attacks (\autoref{sec:stateless-techniques-side-channel-fingperinting}) rely on.
+%
+Because normalization makes all fingerprints look alike while randomization only makes it noisy over time, the two trade off differently against a patient tracker, and browsers have generally converged on randomization for deployment.
+%
+Chrome's Privacy Budget proposal, %~\cite{lasseyMikewestPrivacybudget2019}, 
+meant to bound per-tracker API exposure, was discontinued due to concerns about website breakage and risk of exposing additional tracking surface. %~\cite{snyderBraveFingerprintingPrivacy2019,rescorlaTechnicalCommentsPrivacy2021,leflerWhatHappenedPrivacy2024}.
+\vspace{1mm}
+
+\opperturbationfpapioutput{}
+
+
+%%
+\vspace{5mm}
+\noindent\textbf{Blocking JS, Tracking Scripts, or Mixed Scripts.}
+%
+Mozilla's anti-tracking policy forbids fingerprinting; Firefox blocks scripts detected to include fingerprinting code~\cite{ETPFirefox}. %~\cite{mozillaSecurityTrackingPolicy2019}. %~\cite{englehardtFirefox72Blocks2020}. 
+%
+Firefox and Edge use Disconnect's fingerprinting list to block scripts, Brave's Shields uses its PageGraph execution recorder, and Safari's ATFP blocks known fingerprinting scripts in Private Browsing.
+%
+Browsers also allow disabling JS per site.
+%, though only NoScript, described below, defaults to blocking it, at the cost of breaking any site whose functional and tracking code are bundled together.
+\vspace{1mm}
+
+\opblockingmixedjs{}
+
+
+%%
+\vspace{3mm}
+\para{Side-channel Mitigations.}
+%
+Chrome, Edge, and Firefox isolate cross-origin content into separate OS processes (Site Isolation and Firefox's Fission) which introduces new timing side-channels, on top of timer-precision reductions~\cite{jinTimingBasedBrowsingPrivacy2022}. %~\cite{reisSiteIsolationProcess2019}
+
+
+%%
+\vspace{-3mm}
+\subsubsection{Research-based Defenses (\autoref{tab:defense-goal-mechanism-taxonomy})}
+\label{sec:stateless-defenses-research}
+
+
+%%
+\vspace{-1mm}
+\textbf{Detecting and Blocking Stateless Trackers.}
+%
+Detection has moved from heuristic-based approaches flagging known probing patterns~\cite{acarFPDetectiveDustingWeb2013} to ML classifiers over static and dynamic script behavior~\cite{iqbalFingerprintingFingerprintersLearning2021} and longitudinal models predicting which newly shipped APIs are likely to become fingerprinting vectors~\cite{bahramiFPRadarLongitudinalMeasurement2022}.
+%
+Dynamic taint tracking has been applied to follow fingerprinting-relevant values from API call to network request inside instrumented Chromium builds~\cite{boussahaFPtracerFinegrainedBrowser2024,kanyalPanoptiChromeModernInbrowser2024,hubletUserControlledPrivacyTaint2024}, while coarse server-side fingerprints have also been used defensively to flag fraudulent device configurations~\cite{kalantariBrowserPolygraphEfficient2024}.
+% 
+%%
+Beyond request-level, several systems have blocked tracking at the script level.
+%
+TrackerSift~\cite{amjadTrackerSiftUntanglingMixed2021} and Duumviri~\cite{shuangDuumviriDetectingTrackers2025} separated tracking from functional code within mixed scripts, SugarCoat generated replacement scripts preserving page functionality, and finer-grained approaches have blocked at function~\cite{amjadBlockingJavaScriptBreaking2023,amjadBlockingTrackingJavaScript2024}, bytecode~\cite{ghasemisharifReadLinesDetecting2023,bahramiByteByteUnmasking2025}, graph~\cite{parkCGCContrastiveGraph2022}, or event-loop~\cite{chenDetectingFilterList2021} levels. %~\cite{smithSugarCoatProgrammaticallyGenerating2021}
+%
+As blocking may cause site breakage, complementary work has also detected it from screenshots~\cite{hajjchehadeSINBADSaliencyinformedDetection2024} and studied user perception~\cite{nisenoffDefiningBrokenUser2023}.
+%
+Trackers often evade blocking: anti-adblock circumvention has been characterized through differential execution~\cite{zhuMeasuringDisruptingAntiAdblockers2018} and automated detection~\cite{leCVInspectorAutomatingDetection2021}. 
+%
+Adversarial perturbations against perceptual blockers~\cite{tramerAdVersarialPerceptualAd2019} have motivated adversarially robust classifiers~\cite{limAdVersaAdversariallyRobustPractical2026}.
+%
+\newline
+%%
+\textbf{Reducing or Obfuscating Signals for Stateless Trackers.}
+%
+Gummy Browsers showed that a script's own fingerprint-collection routine can be turned against it, replaying a target's attribute values to impersonate a different device, while UNIGL rewrites WebGL shaders so GPU rendering output is identical across hardware, removing device-level variation at its source~\cite{wuRenderedPrivateMaking2019}. %~\cite{liuGummyBrowsersTargeted2022}
+%
+On the randomization side, PriVaricator injects policy-controlled noise into fingerprintable APIs~\cite{nikiforakisPriVaricatorDeceivingFingerprinters2015}, ML-CB decides per call whether a Canvas access looks like fingerprinting before blocking~\cite{reitingerMLCBMachineLearning2021}, and FP-Sandbox degrades API output past a privacy budget~\cite{torokOnlyPayWhat2023}.
+%
+Comparative evaluations have consistently found that such defenses leave a residual detectable signature~\cite{dattaEvaluatingAntiFingerprintingPrivacy2019}.
+% 
+%%
+Extension fingerprinting has been countered by Simulacrum's DOM virtualization, giving every page a consistent view regardless of installed extensions~\cite{karamiUnleashSimulacrumShifting2022}.
+%%
+Behavioral tracking has been addressed by obfuscating interest profiles: Bloom Cookies encode profiles with controlled false positives~\cite{morBloomCookiesWeb2015}, HARPO poisons ad-interest profiles with reinforcement-learned decoy actions~\cite{zhangHARPOLearningSubvert2022}, and profile generalization provides $k$-anonymity for browsing history~\cite{zhuAnonymizingUserProfiles2010,zhengWebUserDeidentification2008}.
+%
+Passive IPUA fingerprinting is harder to counter in the browser alone, so proposals have acted at the network layer: unlinkable pseudonymous tokens~\cite{johnsonNymbleAnonymousIPAddress2007}, ISP-level address mixing~\cite{raghavanEnlistingISPsImprove2009}, TLS handshake metadata reduction~\cite{syEnhancedPerformancePrivacy2020}, and MAC-address randomization, whose real-world effectiveness has been found incomplete~\cite{fenskeThreeYearsLater2021}.
+%
+Side- channel defenses draw on the same partitioning techniques used against stateful supercookies~\cite{jacksonProtectingBrowserState2006}, alongside systematic cross-browser XS-Leak testing~\cite{knittelXSinatorcomFormalModel2021} and network-level tracking detection from encrypted packet metadata~\cite{leeNettrackGenericWeb2023}.
+
+\opreducingfpsurface{}
+
+
+%%
+\subsubsection[Community-based Defenses (Table 11)]{Community-based Defenses (\refextended{Table 11})}
+ % (\autoref{tab:stateless-tracking-defenses})}
+\label{sec:stateless-defenses-community}
+\vspace{-1mm}
+
+
+%%
+\textbf{Filter Lists.}
+%
+Stateless tracking has no dedicated filter-list ecosystem of its own; instead, the same Disconnect, EasyList, and EasyPrivacy lists that community maintainers curate for cookie- and script-based blocking (\autoref{sec:stateful-defenses-community}) carry the fingerprinting script and known-tracker entries that Firefox, Edge, and Brave draw on for the blocking described above.
+%
+\newline
+%%
+\textbf{Extensions and Tools.}
+%
+Tor Browser, launched in 2008, remains the reference implementation for fingerprinting resistance, providing first-party isolation and a uniform, one-fingerprint-for-all browser configuration by reporting the same values for a wide range of APIs, and Mullvad Browser extended the same hardening to users who want it without routing through the Tor network itself. %\cite{perryDesignImplementationTor2013}
+%
+NoScript blocks JavaScript per site by default, eliminating essentially every stateless technique that depends on script execution at the cost of breaking sites that need it, and AdGuard's Stealth Mode layers User-Agent overriding and referrer stripping on top of its filter-list blocking.
+%
+The EFF's Panopticlick project, and later the Markup's Blacklight and DuckDuckGo's Tracker Radar, have shifted the community's role from blocking alone to auditing the tracking techniques a site uses.
+% , letting any user or researcher scan a site and see exactly which fingerprinting and tracking techniques it uses.
+
+\opautobreakage{}
