@@ -2,10 +2,13 @@
 \label{sec:tracking-mitigations}
 
 \begin{figure*}[!ht]
+    \vspace{-6mm}
     \centering
-    \includegraphics[width=\textwidth]{figures/evolution-tracking-defenses-regulations.pdf}
+    \includegraphics[width=0.99\textwidth]{figures/evolution-tracking-defenses-regulations.pdf}
+    \vspace{-2mm}
     \caption{Evolution of \emph{industry-}, \emph{community-}, and \emph{research-based} defenses from 2000--2026 with EU and US \textit{regulations}.}
     \label{fig:evolution-defenses}
+    \vspace{-4mm}
 \end{figure*}
 
 %%
@@ -29,7 +32,7 @@ We organize this section similar to \autoref{sec:tracking-techniques}, by tracke
 %
 Within each, based on who develops the defense, we systematize them under industry-, research-, and community-based defenses. 
 % %
-\autoref{fig:evolution-defenses} depicts the evolution of tracking defenses under a single timeline from 2000 to 2026. 
+\autoref{fig:evolution-defenses} depicts the evolution of tracking defenses from 2000 to 2026. 
 
 
 %%
@@ -104,6 +107,7 @@ Firefox and Chrome mitigate it by deleting storage for domains visited only in r
 What counts as ``legitimate'' interaction to spare a domain varies by browser.
 
 
+
 %%
 \para{Blocking Trackers.}
 %
@@ -111,7 +115,12 @@ Firefox and Edge block trackers from the Disconnect list; Brave's Shields blocks
 %
 Chrome ships no native filter-list blocking, and the Manifest V3 shift has curtailed the dynamic request-blocking APIs that extensions previously relied on.
 %
-Against CNAME-cloaked trackers, Brave resolves CNAME for every sub-resource request and checks both requested and canonical domains against its filter lists~\cite{bravePrivacyProtectionSecurity}; Safari caps cookie lifetime to seven days when it detects a differing canonical domain~\cite{TrackingPreventionWebKit2020}, extended into Advanced Tracking and Fingerprinting Protection (ATFP) in 2023; Chrome, Edge, and Firefox ship no CNAME defense.
+Against CNAME-cloaked trackers, Brave resolves CNAME for every sub-resource request and checks both requested and canonical domains against its fil-
+%
+%%
+\input{tables/defense-goal-mechanism-taxonomy}
+%
+\noindent ter lists~\cite{bravePrivacyProtectionSecurity}; Safari caps cookie lifetime to seven days when it detects a differing canonical domain~\cite{TrackingPreventionWebKit2020}, extended into Advanced Tracking and Fingerprinting Protection (ATFP) in 2023; Chrome, Edge, and Firefox ship no CNAME defense.
 
 \opfirstpartyrequestattribution{}
 
@@ -138,9 +147,10 @@ On mobile, NoMoAds~\cite{shubaNoMoAdsEffectiveEfficient2018} and NoMoATS~\cite{s
 \opdynamicdefenses{}
     
 %%
-\input{tables/defense-goal-mechanism-taxonomy}
+% \input{tables/defense-goal-mechanism-taxonomy}
 
 %%
+\vspace{3mm}
 \para{Reducing or Obfuscating Signals for Stateful Trackers.}
 %
 This line of research sidesteps detection by changing what state a tracker can accumulate.
@@ -181,18 +191,20 @@ uBlock Origin, the community's most widely deployed blocker, ships with EasyList
 %
 Other extensions occupy complementary niches: AdGuard maintains its own filter lists alongside EasyList compatibility~\cite{snyderWhoFiltersFilters2020} and ships as both extension and standalone network-level application~\cite{adguardrteamScriptletsWikiAboutscriptletsmd}, Privacy Badger learns tracker behavior from cross-site request patterns rather than static lists, Ghostery's open-sourced engine powers the public WhoTracks.me dataset~\cite{karajWhoTracksMeShedding2019}, and NoScript blocks all JS by default unless explicitly permitted~\cite{noscriptNoScriptSecuritySuite}.
 %
-At the network layer, Pi-hole~\cite{piholePiholeDocumentation} and NextDNS block tracking domains via DNS~\cite{nextdnsNextDNS}, and ClearURLs strips known tracking parameters before requests~\cite{munirPURLSafeEffective2024}. %are made.
+At the network layer, Pi-hole~\cite{piholePiholeDocumentation} and NextDNS block tracking domains via DNS~\cite{nextdnsNextDNS}, and ClearURLs strips known tracking parameters before requests are made~\cite{munirPURLSafeEffective2024}.
 
-
+\vspace{1mm}
 \optestbeddefenses{}
 
     
 %%
+\vspace{4mm}
 \subsection{Defenses Against Stateless Tracking}
 \label{sec:stateless-defenses}
 
 
 %%
+\vspace{2mm}
 \subsubsection{Industry-based Defenses (\autoref{tab:stateless-tracking-defenses})}
 \label{sec:stateless-defenses-industry}
 
@@ -235,7 +247,7 @@ Chrome's Privacy Budget proposal~\cite{lasseyMikewestPrivacybudget2019}, meant t
 
 
 %%
-\vspace{4mm}
+\vspace{6mm}
 \para{Blocking JS, Tracking Scripts, or Mixed Scripts.}
 %
 Mozilla's anti-tracking policy forbids fingerprinting~\cite{mozillaSecurityTrackingPolicy2019}; Firefox blocks scripts detected to include fingerprinting code~\cite{englehardtFirefox72Blocks2020}. 
@@ -249,7 +261,7 @@ Browsers also allow disabling JS per site, though only NoScript, described below
 
 
 %%
-\vspace{4mm}
+\vspace{6mm}
 \para{Side-channel Mitigations.}
 %
 Chrome, Edge, and Firefox isolate cross-origin content into separate OS processes (Site Isolation and Firefox's Fission)~\cite{reisSiteIsolationProcess2019} which introduces new timing side-channels, on top of timer-precision reductions~\cite{jinTimingBasedBrowsingPrivacy2022}.
@@ -267,6 +279,8 @@ Detection has moved from heuristic-based approaches flagging known probing patte
 %
 Dynamic taint tracking has been applied to follow fingerprinting-relevant values from API call to network request inside instrumented Chromium builds~\cite{boussahaFPtracerFinegrainedBrowser2024,kanyalPanoptiChromeModernInbrowser2024,hubletUserControlledPrivacyTaint2024}, while coarse server-side fingerprints have also been used defensively to flag fraudulent device configurations~\cite{kalantariBrowserPolygraphEfficient2024}.
 % 
+
+
 %%
 Beyond request-level, several systems have blocked tracking at the script level.
 %
@@ -288,6 +302,8 @@ On the randomization side, PriVaricator injects policy-controlled noise into fin
 %
 Comparative evaluations have consistently found that such defenses leave a residual detectable signature~\cite{dattaEvaluatingAntiFingerprintingPrivacy2019}.
 % 
+
+
 %%
 Extension fingerprinting has been countered by Simulacrum's DOM virtualization, giving every page a consistent view regardless of installed extensions~\cite{karamiUnleashSimulacrumShifting2022}.
 %%

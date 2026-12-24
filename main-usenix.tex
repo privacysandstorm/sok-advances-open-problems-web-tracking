@@ -1,6 +1,10 @@
 \documentclass[letterpaper,twocolumn,10pt]{article}
 \usepackage{usenix}
 
+%no page numbers for camera-ready 
+
+\pagestyle{empty}
+
 \input{imports}
 \input{open-problems}
 
@@ -46,9 +50,9 @@
 
 \maketitle
 
-\AddToHookNext{shipout/foreground}{%
-  \put(0.5\paperwidth,-0.8in){%
-    \makebox[0pt][c]{\textit{The full extended version of this SoK is available at} \url{https://arxiv.org/abs/2506.14057}}}}
+% \AddToHookNext{shipout/foreground}{%
+%   \put(0.5\paperwidth,-0.8in){%
+%     \makebox[0pt][c]{\textit{The full extended version of this SoK is available at} \url{https://arxiv.org/abs/2506.14057}}}}
 
 \begingroup\renewcommand\thefootnote{$\star$}
 \footnotetext{Equal contribution.}

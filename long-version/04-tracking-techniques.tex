@@ -23,11 +23,9 @@ On the other hand, \symStorage~Storage is essentially exclusive to the technique
 \input{tables/techniques-artifacts-capabilities}
 
 %%
-We organize the remainder of this section by tracked state (\autoref{tab:systematization-criteria}), discussing the evolution of each technique under three categories: \textit{stateful} tracking (\autoref{sec:stateful-tracking}), \textit{stateless} tracking (\autoref{sec:stateless-tracking}), and \textit{hybrid} tracking (\refappendix{sec:hybrid-techniques}).
+We organize the rest of this section by tracked state (\autoref{tab:systematization-criteria}), discussing the evolution of each technique under three categories: \textit{stateful} tracking (\autoref{sec:stateful-tracking}), \textit{stateless} tracking (\autoref{sec:stateless-tracking}), and \textit{hybrid} tracking (\refappendix{sec:hybrid-techniques}).
 %
 Within each, we highlight research gaps and identify open problems that will shape future research directions for each technique.
-%
-\autoref{fig:evolution-techniques} plots the evolutionary milestones underlying our systematization across tracking techniques.
 
 
 
@@ -57,6 +55,7 @@ Accordingly, this section systematizes stateful tracking techniques in both thir
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=1\linewidth]{figures/tracking-mechanisms-cookie.pdf}
+    \vspace{-8mm}
     \caption{Cookie-based Tracking.}
     \label{subfig:cookie-tracking}
 \end{figure}
@@ -99,6 +98,14 @@ More recently, respawning has expanded beyond the browser, leveraging cross-cont
 %%
 \subsubsection{Cookie Syncing}
 \label{sec:stateful-techniques-cookie-syncing}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{figures/tracking-mechanisms-cookie-syncing.pdf}
+    \caption{Cookie Syncing.}
+    \label{subfig:cookie-syncing}
+\end{figure}
+
 %%
 To exchange information about users across domains included on a webpage \symInclusion, third-party companies rely on \textit{cookie syncing}~\cite{acarWebNeverForgets2014}---first described by Olejnik et al.~\cite{olejnikSellingPrivacyAuction2014}---which synchronizes user identifiers maintained in each party's cookie jar \symStorage, most commonly shared via URL parameters embedded in redirects \symSharing\ between them, requiring script execution \symExecution\ to initiate the sync.
 % 
@@ -111,12 +118,7 @@ Earlier works formalized cookie syncing detection~\cite{acarWebNeverForgets2014,
 %
 Cookie syncing is not just confined to the third-party context~\cite{sanchez-rolaJourneyCenterCookie2021}, as identifiers in first-party cookies have been observed to be shared with hundreds of other third-party domains~\cite{munirCookieGraphUnderstandingDetecting2023,bahramiCOOKIEGUARDCharacterizingIsolating2024}.
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=1\linewidth]{figures/tracking-mechanisms-cookie-syncing.pdf}
-    \caption{Cookie Syncing.}
-    \label{subfig:cookie-syncing}
-\end{figure}
+
 
 %%
 \subsubsection{Tracking Pixels and Tags}
@@ -133,6 +135,7 @@ Cookie syncing is not just confined to the third-party context~\cite{sanchez-rol
     \includegraphics[width=1\linewidth]{figures/tracking-mechanisms-tracking-tags.pdf}
     \caption{Tracking Scripts.}
     \label{subfig:tracking-scripts}
+    \vspace{-3mm}
 \end{figure}
 
 Their prevalence and privacy risks have been measured extensively, from early archaeological studies of the tracking ecosystem~\cite{lernerInternetJonesRaiders2016,englehardtOnlineTracking1millionsite2016} to recent audits of their collection of personal data~\cite{huCharacterizingPixelTracking2019,bekosPIIxelLeaksPassive2025}.
@@ -165,6 +168,7 @@ Major platforms including Google, Meta, and TikTok have already deployed convers
 \opsstdetection{}
 
 %%
+\vspace{2mm}
 \subsubsection{Navigational Tracking via Link Decorations}
 \label{sec:stateful-techniques-link-decorations}
 
@@ -184,8 +188,10 @@ A recent audit of the \texttt{Referer} header further shows that inconsistent br
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=1\linewidth]{figures/tracking-mechanisms-navigational-tracking.pdf}
+    \vspace{-6mm}
     \caption{Navigational Tracking.}
     \label{subfig:navigational-tracking}
+    \vspace{-5mm}
 \end{figure}
 
 %%
@@ -221,6 +227,7 @@ Measurements in 2020 found that 11.6\% of sites use one of the top 100 redirecto
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=1\linewidth]{figures/tracking-mechanisms-bounce-tracking.pdf}
+    \vspace{-6mm}
     \caption{Bounce Tracking.}
     \label{subfig:bounce-tracking}
 \end{figure}
@@ -231,6 +238,7 @@ Measurements in 2020 found that 11.6\% of sites use one of the top 100 redirecto
 \opnavigationaltrackingsst{}
 
 %%
+\vspace{5mm}
 \para{Session Replays.}
 Session replay (or recording) scripts capture detailed user interactions such as keystrokes, mouse, and scrolling movements, along with the full content of the visited pages.
 %
@@ -247,13 +255,6 @@ Unlike stateful tracking, \textit{stateless} tracking does not rely on stored id
 %
 Nearly all stateless techniques are realized by exercising the \symExecution\ capability, with JavaScript running in the including context's privileges \symInclusion\ .
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.85\linewidth]{figures/tracking-mechanisms-fingerprinting.pdf}
-    \caption{Stateless Tracking via Fingerprinting.}
-    \label{fig:stateless-tracking}
-\end{figure}
-
 
 %%
 \para{Fingerprinting.} 
@@ -269,8 +270,21 @@ Recent work only began to differentiate intent, e.g., by using ad changes as a h
 
 \opfpintent{}
 
+
 %%
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures/tracking-mechanisms-fingerprinting.pdf}
+    \caption{Stateless Tracking via Fingerprinting.}
+    \label{fig:stateless-tracking}
+    \vspace{-4mm}
+\end{figure}
+
+
+%%
+\vspace{-4mm}
 \subsubsection{Passive Fingerprinting} 
+\vspace{-1mm}
 \label{sec:stateless-techniques-passive-fingperinting}
 %
 \textit{Passive fingerprinting} exploits metadata attached to every request---most commonly IP address and User-Agent string (IPUA).
@@ -282,9 +296,10 @@ Recent User-Agent reduction efforts have partially shrunk this surface, but rema
 
 
 %%
+\vspace{-2mm}
 \subsubsection{Browser Fingerprinting} 
 \label{sec:stateless-techniques-browser-fingperinting}
-
+\vspace{-1mm}
 %%
 \textit{Browser fingerprinting} actively probes browser APIs to collect configuration information about the browser, device, and OS.
 %
@@ -306,9 +321,10 @@ and it remains unclear whether they generalize across devices, populations~\cite
 
 
 %%
+\vspace{-2mm}
 \subsubsection{Hardware Fingerprinting} 
 \label{sec:stateless-techniques-hardware-fingperinting}
-
+\vspace{-1mm}
 %%
 \textit{Hardware fingerprinting} exploits physical-layer variations to identify devices, first demonstrated via TCP clock-skew measurements~\cite{kohnoRemotePhysicalDevice2005} and later extended to the web through JS-accessible device~\cite{nikiforakisCookielessMonsterExploring2013} and cross-browser OS/hardware~\cite{caoCrossBrowserFingerprintingOS2017} properties.
 %
@@ -393,11 +409,3 @@ Timing attacks on the web date to Felten and Schneider's 2000 demonstration that
 Most notably, Chrome's Site Isolation---introduced specifically to counter Spectre---was itself shown to introduce new cross-origin timing side-channels~\cite{jinTimingBasedBrowsingPrivacy2022}.
 
 \opsidechannelfp{}
-
-
-\begin{figure*}[!ht]
-    \centering
-    \includegraphics[width=1\linewidth]{figures/evolution-tracking-techniques.pdf}
-    \caption{Evolution of research on stateful and stateless web tracking techniques.}
-    \label{fig:evolution-techniques}
-\end{figure*}
